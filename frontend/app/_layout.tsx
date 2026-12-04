@@ -13,7 +13,11 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: "#F7F3EC" },
         }}
       >
-        <Stack.Screen name="index" options={{ title: "Happy365" }} />
+        <Stack.Screen
+          name="index"
+          options={{ headerShown: false, title: "Happy365" }}
+        />
+        <Stack.Screen name="today" options={{ title: "Today" }} />
       </Stack>
     </>
   );

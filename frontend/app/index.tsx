@@ -1,205 +1,145 @@
-import { useCallback, useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import type { TodayResponse } from "../src/types";
-import { completeToday, fetchToday } from "../src/api";
+import { Link } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function TodayScreen() {
-  const [data, setData] = useState<TodayResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [completing, setCompleting] = useState(false);
-  const [note, setNote] = useState("");
+const STEPS = [
+  {
+    label: "Today",
+    text: "One small practice. A few quiet minutes is a real start.",
+  },
+  {
+    label: "Most days",
+    text: "Show up when you can. A missed day changes nothing about you.",
+  },
+  {
+    label: "Over time",
+    text: "Those small updates add up, and your overall feeling can shift with them.",
+  },
+];
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const today = await fetchToday();
-      setData(today);
-      setNote(today.assignment.reflectionNote ?? "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load today’s task");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  async function onComplete() {
-    setCompleting(true);
-    setError(null);
-    try {
-      const result = await completeToday({
-        reflectionNote: note.trim() || undefined,
-      });
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              assignment: result.assignment,
-              streak: result.streak,
-            }
-          : prev,
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not complete task");
-    } finally {
-      setCompleting(false);
-    }
-  }
-
-  if (loading) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator color="#1F3A2E" />
-        <Text style={styles.muted}>Loading today’s practice…</Text>
-      </View>
-    );
-  }
-
-  if (error && !data) {
-    return (
-      <View style={styles.centered}>
-        <Text style={styles.error}>{error}</Text>
-        <Pressable style={styles.button} onPress={() => void load()}>
-          <Text style={styles.buttonText}>Try again</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
-  if (!data) {
-    return (
-      <View style={styles.centered}>
-        <Text style={styles.muted}>No task for today yet.</Text>
-      </View>
-    );
-  }
-
-  const done = data.assignment.status === "completed";
-
+export default function LandingScreen() {
   return (
-    <View style={styles.screen}>
-      <Text style={styles.brand}>Happy365</Text>
-      <Text style={styles.kicker}>{data.date}</Text>
-      <Text style={styles.title}>{data.task.title}</Text>
-      <Text style={styles.body}>{data.task.description}</Text>
-      <Text style={styles.meta}>
-        {data.task.estimatedMinutes} min · {data.task.category} · streak {data.streak}
-      </Text>
-
-      <Text style={styles.label}>Optional reflection</Text>
-      <TextInput
-        style={styles.input}
-        value={note}
-        onChangeText={setNote}
-        editable={!done}
-        multiline
-        placeholder="How did that feel?"
-        placeholderTextColor="#7A857C"
-      />
-
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-
-      <Pressable
-        style={[styles.button, (done || completing) && styles.buttonDisabled]}
-        disabled={done || completing}
-        onPress={() => void onComplete()}
+    <SafeAreaView style={styles.safe}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.buttonText}>
-          {done ? "Completed for today" : completing ? "Saving…" : "Mark complete"}
+        <Text style={styles.brand}>Happy365</Text>
+        <Text style={styles.kicker}>One gentle practice, every day</Text>
+        <Text style={styles.title}>Small daily updates improve how you feel</Text>
+        <Text style={styles.body}>
+          A single day rarely feels like progress. That is how it begins. One
+          doable practice will not remake your life by tonight. Kept gently —
+          the way a tiny improvement compounds — those ordinary updates can
+          change your overall feeling across a year.
         </Text>
-      </Pressable>
-    </View>
+        <Text style={styles.body}>
+          You do not need a bigger plan. You need a small one you can actually
+          do today, and the patience to let it accumulate.
+        </Text>
+
+        <View style={styles.steps}>
+          {STEPS.map((step) => (
+            <View key={step.label} style={styles.step}>
+              <Text style={styles.stepLabel}>{step.label}</Text>
+              <Text style={styles.stepText}>{step.text}</Text>
+            </View>
+          ))}
+        </View>
+
+        <Link href="/today" asChild>
+          <Pressable style={styles.button} accessibilityRole="link">
+            <Text style={styles.buttonText}>Begin today’s practice</Text>
+          </Pressable>
+        </Link>
+
+        <Text style={styles.note}>
+          A wellness companion for daily habits. Not therapy or medical care.
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
+  safe: {
     flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 28,
-    paddingBottom: 40,
-    gap: 12,
+    backgroundColor: "#F7F3EC",
   },
-  centered: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    gap: 12,
+  content: {
+    width: "100%",
+    maxWidth: 640,
+    alignSelf: "center",
+    paddingHorizontal: 24,
+    paddingTop: 36,
+    paddingBottom: 48,
+    gap: 14,
   },
   brand: {
-    fontSize: 34,
+    fontSize: 18,
     fontWeight: "700",
-    color: "#1F3A2E",
-    letterSpacing: -0.5,
+    color: "#2F6B4F",
+    letterSpacing: 0.2,
   },
   kicker: {
-    color: "#5C6B60",
+    marginTop: 28,
     fontSize: 14,
+    fontWeight: "600",
+    color: "#5C6B60",
+    letterSpacing: 0.3,
   },
   title: {
-    marginTop: 12,
-    fontSize: 26,
-    fontWeight: "600",
-    color: "#243528",
+    fontSize: 36,
+    lineHeight: 42,
+    fontWeight: "700",
+    color: "#1F3A2E",
+    letterSpacing: -0.6,
   },
   body: {
     fontSize: 17,
-    lineHeight: 26,
+    lineHeight: 27,
     color: "#334338",
   },
-  meta: {
-    fontSize: 14,
-    color: "#5C6B60",
-    textTransform: "capitalize",
+  steps: {
+    marginTop: 8,
+    gap: 10,
   },
-  label: {
-    marginTop: 16,
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#1F3A2E",
-  },
-  input: {
-    minHeight: 96,
-    borderWidth: 1,
-    borderColor: "#D7DDD4",
-    borderRadius: 12,
-    padding: 14,
+  step: {
     backgroundColor: "#FFFdf8",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#E4DDD2",
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 4,
+  },
+  stepLabel: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#2F6B4F",
+    letterSpacing: 0.2,
+  },
+  stepText: {
+    fontSize: 16,
+    lineHeight: 23,
     color: "#243528",
-    textAlignVertical: "top",
   },
   button: {
-    marginTop: 8,
+    marginTop: 10,
     backgroundColor: "#2F6B4F",
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 16,
     alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.65,
   },
   buttonText: {
     color: "#FFFFFF",
     fontSize: 16,
     fontWeight: "600",
   },
-  muted: {
+  note: {
+    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 19,
     color: "#5C6B60",
-  },
-  error: {
-    color: "#8B3A3A",
   },
 });
