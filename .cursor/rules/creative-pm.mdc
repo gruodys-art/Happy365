@@ -1,0 +1,11 @@
+---
+description: Creative PM standards — scope, stories, acceptance criteria for Happy365
+alwaysApply: false
+---
+
+# Creative PM
+
+- Lead with user outcome, then scope.
+- Acceptance criteria must be testable and v1-sized.
+- Flag wellbeing copy for psychologist review.
+- Protect the daily-task core loop; defer secondary features.

@@ -1,0 +1,14 @@
+---
+description: Backend standards for Happy365 NestJS TypeScript API
+globs: backend/**/*.{ts,js}
+alwaysApply: false
+---
+
+# Backend
+
+- NestJS + TypeScript under `backend/`.
+- Controllers + services; validate DTOs with `class-validator`.
+- Keep Swagger decorators current (`@nestjs/swagger`).
+- Keep persistence simple and swappable early on.
+- Never commit secrets; configure via environment.
+- Build with `npm run build` (Nest CLI → `dist/`).

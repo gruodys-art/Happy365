@@ -1,0 +1,13 @@
+{
+  "name": "happy365",
+  "private": true,
+  "description": "Happy365 monorepo root — backend and frontend are separate projects",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend start",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

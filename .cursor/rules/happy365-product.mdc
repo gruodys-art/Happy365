@@ -1,0 +1,24 @@
+---
+description: Happy365 product vision, tone, safety, and collaboration norms
+alwaysApply: true
+---
+
+# Happy365 product
+
+Happy365 assigns gentle daily happiness tasks. It is a wellness companion, not therapy or crisis care.
+
+## Goals
+
+- Small, doable daily practices across gratitude, connection, movement, mindfulness, kindness, and rest.
+- Warm, encouraging tone; never shame skipped days.
+- Backend (`backend/`) and frontend (`frontend/`) are separate projects; keep API contracts aligned between Nest DTOs and `frontend/src/types.ts`.
+
+## Safety
+
+- No diagnosis, treatment claims, or clinical advice.
+- Avoid compulsive gamification and dark patterns.
+- Wellbeing copy and task text need psychologist review before release.
+
+## Swarm
+
+Delegate by specialty: PM for scope, psychologist for content ethics, frontend for Expo UI, backend for Hono API, QA for verification. Prefer parallel work after shared contracts are clear.

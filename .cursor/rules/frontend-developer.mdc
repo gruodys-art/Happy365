@@ -1,0 +1,12 @@
+---
+description: Frontend standards for Expo Happy365 client
+globs: frontend/**/*.{ts,tsx,js,jsx}
+alwaysApply: false
+---
+
+# Frontend
+
+- Expo + functional React; work under `frontend/`.
+- Keep `frontend/src/types.ts` aligned with `backend/src/types.ts`.
+- Always design loading, empty, and error states.
+- Calm UI; no urgency dark patterns.

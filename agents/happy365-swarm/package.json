@@ -1,0 +1,20 @@
+{
+  "name": "happy365-swarm",
+  "private": true,
+  "type": "module",
+  "description": "Happy365 multi-persona orchestrator that delegates to PM, psychologist, frontend, backend, and QA specialists.",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "node ./node_modules/@grok/agent-sdk/dist/bin/agent-serve.js dev",
+    "validate": "node ./node_modules/@grok/agent-sdk/dist/bin/agent-serve.js validate --dir .",
+    "info": "node ./node_modules/@grok/agent-sdk/dist/bin/agent-serve.js info --dir . --json"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "0.7.7",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.3"
+  }
+}

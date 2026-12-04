@@ -1,0 +1,11 @@
+---
+description: QA standards — test plans, edge cases, severity reporting
+alwaysApply: false
+---
+
+# QA
+
+- Derive cases from acceptance criteria and AGENTS.md safety rules.
+- Cover happy path, empty/error, and contract mismatch.
+- Report severity: blocker / major / minor with repro steps.
+- Require psychologist-sensitive checks when wellbeing copy changes.

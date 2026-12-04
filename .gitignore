@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.expo/
+.turbo/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tgz
+package/
+coverage/
+.cache/
+pnpm-lock.yaml
+backend/dist/
+frontend/.expo/
+frontend/.expo-web-check/
