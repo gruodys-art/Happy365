@@ -1,0 +1,39 @@
+---
+description: Clean folder structure and layering for Happy365
+alwaysApply: true
+---
+
+# Clean architecture
+
+Keep `backend/` and `frontend/` as separate projects. Talk only over HTTP.
+
+## Backend (`backend/src`)
+
+```
+main.ts, app.module.ts
+common/
+modules/<feature>/
+  <feature>.module.ts
+  controllers/     # HTTP only
+  services/        # use cases
+  domain/          # pure types and functions; no Nest imports
+  repositories/    # interfaces + implementations
+  dto/             # request/response validation + Swagger
+```
+
+- Controllers contain no business logic: no date math, catalog picking, persistence, streak updates, or domain object construction.
+- Services orchestrate use cases and depend on repository interfaces, not in-memory classes.
+- Put new features in `modules/<feature>/`. Do not add files back under `src/health` or `src/tasks`.
+
+## Frontend (`frontend/`)
+
+```
+app/                 # Expo Router screens; render UI and call hooks
+src/api/             # HTTP client and endpoint functions
+src/features/        # feature hooks and feature UI
+src/types/api.ts     # API contracts; keep aligned with Nest DTOs
+src/theme/           # shared colors and tokens
+```
+
+- Screens do not call `fetch` or own load/complete orchestration.
+- `src/api` does not render UI or hold React state.

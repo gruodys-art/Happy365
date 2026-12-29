@@ -6,7 +6,9 @@ alwaysApply: false
 
 # Frontend
 
-- Expo + functional React; work under `frontend/`.
-- Keep `frontend/src/types.ts` aligned with `backend/src/types.ts`.
+- Expo + functional React. Routes live in `frontend/app/`; shared code lives in `frontend/src/`.
+- Screens render UI and call feature hooks. Put load/complete state in `src/features/<feature>/`.
+- Keep HTTP in `src/api/`. Keep `src/types/api.ts` aligned with backend Nest DTOs.
 - Always design loading, empty, and error states.
+- Use `src/theme/colors.ts` instead of new hardcoded hex values.
 - Calm UI; no urgency dark patterns.

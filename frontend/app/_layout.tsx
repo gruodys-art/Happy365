@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { colors } from "../src/theme/colors";
 
 export default function RootLayout() {
   return (
@@ -7,10 +8,10 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: "#F7F3EC" },
-          headerTintColor: "#1F3A2E",
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.ink,
           headerTitleStyle: { fontWeight: "600" },
-          contentStyle: { backgroundColor: "#F7F3EC" },
+          contentStyle: { backgroundColor: colors.background },
         }}
       >
         <Stack.Screen

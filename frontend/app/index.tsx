@@ -1,6 +1,7 @@
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { colors } from "../src/theme/colors";
 
 const STEPS = [
   {
@@ -64,7 +65,7 @@ export default function LandingScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#F7F3EC",
+    backgroundColor: colors.background,
   },
   content: {
     width: "100%",
@@ -78,37 +79,37 @@ const styles = StyleSheet.create({
   brand: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#2F6B4F",
+    color: colors.brand,
     letterSpacing: 0.2,
   },
   kicker: {
     marginTop: 28,
     fontSize: 14,
     fontWeight: "600",
-    color: "#5C6B60",
+    color: colors.muted,
     letterSpacing: 0.3,
   },
   title: {
     fontSize: 36,
     lineHeight: 42,
     fontWeight: "700",
-    color: "#1F3A2E",
+    color: colors.ink,
     letterSpacing: -0.6,
   },
   body: {
     fontSize: 17,
     lineHeight: 27,
-    color: "#334338",
+    color: colors.body,
   },
   steps: {
     marginTop: 8,
     gap: 10,
   },
   step: {
-    backgroundColor: "#FFFdf8",
+    backgroundColor: colors.card,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#E4DDD2",
+    borderColor: colors.cardBorder,
     paddingHorizontal: 16,
     paddingVertical: 14,
     gap: 4,
@@ -116,23 +117,23 @@ const styles = StyleSheet.create({
   stepLabel: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#2F6B4F",
+    color: colors.brand,
     letterSpacing: 0.2,
   },
   stepText: {
     fontSize: 16,
     lineHeight: 23,
-    color: "#243528",
+    color: colors.title,
   },
   button: {
     marginTop: 10,
-    backgroundColor: "#2F6B4F",
+    backgroundColor: colors.brand,
     borderRadius: 12,
     paddingVertical: 16,
     alignItems: "center",
   },
   buttonText: {
-    color: "#FFFFFF",
+    color: colors.white,
     fontSize: 16,
     fontWeight: "600",
   },
@@ -140,6 +141,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
     fontSize: 13,
     lineHeight: 19,
-    color: "#5C6B60",
+    color: colors.muted,
   },
 });

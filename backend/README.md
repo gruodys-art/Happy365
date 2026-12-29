@@ -41,6 +41,24 @@ API: `http://localhost:8787`
 src/
   main.ts
   app.module.ts
-  health/
-  tasks/
+  common/
+    constants.ts
+  modules/
+    health/
+      health.module.ts
+      health.controller.ts
+      health.service.ts
+      dto/
+    tasks/
+      tasks.module.ts
+      controllers/
+      services/
+      domain/
+      repositories/
+      dto/
 ```
+
+- Controllers handle HTTP only and delegate to services.
+- Services run use cases and depend on repository interfaces.
+- Domain holds pure types and functions.
+- Repositories own persistence. In-memory implementations are the current default.

@@ -6,9 +6,24 @@ alwaysApply: false
 
 # Backend
 
-- NestJS + TypeScript under `backend/`.
-- Controllers + services; validate DTOs with `class-validator`.
-- Keep Swagger decorators current (`@nestjs/swagger`).
-- Keep persistence simple and swappable early on.
+- NestJS + TypeScript under `backend/src/modules/<feature>/`.
+- Controllers are HTTP adapters only. Delegate to a service in the same method.
+- Validate request DTOs with `class-validator`. Keep Swagger decorators current.
+- Domain files stay framework-free. Persistence stays behind repository interfaces so in-memory stores can be swapped later.
 - Never commit secrets; configure via environment.
 - Build with `npm run build` (Nest CLI → `dist/`).
+
+```ts
+// BAD
+@Get("today")
+getToday() {
+  const date = new Date().toISOString().slice(0, 10);
+  return this.assignments.get(date);
+}
+
+// GOOD
+@Get("today")
+getToday() {
+  return this.tasksService.getToday();
+}
+```

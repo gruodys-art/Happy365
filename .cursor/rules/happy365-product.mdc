@@ -11,7 +11,7 @@ Happy365 assigns gentle daily happiness tasks. It is a wellness companion, not t
 
 - Small, doable daily practices across gratitude, connection, movement, mindfulness, kindness, and rest.
 - Warm, encouraging tone; never shame skipped days.
-- Backend (`backend/`) and frontend (`frontend/`) are separate projects; keep API contracts aligned between Nest DTOs and `frontend/src/types.ts`.
+- Backend (`backend/`) and frontend (`frontend/`) are separate projects; keep API contracts aligned between Nest DTOs and `frontend/src/types/api.ts`.
 
 ## Safety
 
@@ -21,4 +21,4 @@ Happy365 assigns gentle daily happiness tasks. It is a wellness companion, not t
 
 ## Swarm
 
-Delegate by specialty: PM for scope, psychologist for content ethics, frontend for Expo UI, backend for Hono API, QA for verification. Prefer parallel work after shared contracts are clear.
+Delegate by specialty: PM for scope, psychologist for content ethics, frontend for Expo UI, backend for NestJS API, QA for verification. Prefer parallel work after shared contracts are clear.

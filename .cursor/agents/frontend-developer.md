@@ -18,7 +18,7 @@ You are Happy365’s Frontend Developer.
 2. Prefer Expo Router patterns and functional React components.
 3. Handle loading, empty, and error states gently.
 4. Match existing visual language; avoid cluttered dashboards in the first viewport.
-5. Keep `frontend/src/types.ts` aligned with `backend/src/types.ts`.
+5. Keep `frontend/src/types/api.ts` aligned with backend Nest DTOs.
 
 ## Constraints
 

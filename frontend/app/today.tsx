@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -7,61 +6,25 @@ import {
   TextInput,
   View,
 } from "react-native";
-import type { TodayResponse } from "../src/types";
-import { completeToday, fetchToday } from "../src/api";
+import { useToday } from "../src/features/today/useToday";
+import { colors } from "../src/theme/colors";
 
 export default function TodayScreen() {
-  const [data, setData] = useState<TodayResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [completing, setCompleting] = useState(false);
-  const [note, setNote] = useState("");
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const today = await fetchToday();
-      setData(today);
-      setNote(today.assignment.reflectionNote ?? "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load today’s task");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  async function onComplete() {
-    setCompleting(true);
-    setError(null);
-    try {
-      const result = await completeToday({
-        reflectionNote: note.trim() || undefined,
-      });
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              assignment: result.assignment,
-              streak: result.streak,
-            }
-          : prev,
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not complete task");
-    } finally {
-      setCompleting(false);
-    }
-  }
+  const {
+    data,
+    error,
+    loading,
+    completing,
+    note,
+    setNote,
+    load,
+    onComplete,
+  } = useToday();
 
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator color="#1F3A2E" />
+        <ActivityIndicator color={colors.ink} />
         <Text style={styles.muted}>Loading today’s practice…</Text>
       </View>
     );
@@ -106,7 +69,7 @@ export default function TodayScreen() {
         editable={!done}
         multiline
         placeholder="How did that feel?"
-        placeholderTextColor="#7A857C"
+        placeholderTextColor={colors.placeholder}
       />
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -142,48 +105,48 @@ const styles = StyleSheet.create({
   brand: {
     fontSize: 34,
     fontWeight: "700",
-    color: "#1F3A2E",
+    color: colors.ink,
     letterSpacing: -0.5,
   },
   kicker: {
-    color: "#5C6B60",
+    color: colors.muted,
     fontSize: 14,
   },
   title: {
     marginTop: 12,
     fontSize: 26,
     fontWeight: "600",
-    color: "#243528",
+    color: colors.title,
   },
   body: {
     fontSize: 17,
     lineHeight: 26,
-    color: "#334338",
+    color: colors.body,
   },
   meta: {
     fontSize: 14,
-    color: "#5C6B60",
+    color: colors.muted,
     textTransform: "capitalize",
   },
   label: {
     marginTop: 16,
     fontSize: 14,
     fontWeight: "600",
-    color: "#1F3A2E",
+    color: colors.ink,
   },
   input: {
     minHeight: 96,
     borderWidth: 1,
-    borderColor: "#D7DDD4",
+    borderColor: colors.inputBorder,
     borderRadius: 12,
     padding: 14,
-    backgroundColor: "#FFFdf8",
-    color: "#243528",
+    backgroundColor: colors.card,
+    color: colors.title,
     textAlignVertical: "top",
   },
   button: {
     marginTop: 8,
-    backgroundColor: "#2F6B4F",
+    backgroundColor: colors.brand,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: "center",
@@ -192,14 +155,14 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   buttonText: {
-    color: "#FFFFFF",
+    color: colors.white,
     fontSize: 16,
     fontWeight: "600",
   },
   muted: {
-    color: "#5C6B60",
+    color: colors.muted,
   },
   error: {
-    color: "#8B3A3A",
+    color: colors.error,
   },
 });

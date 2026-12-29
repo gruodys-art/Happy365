@@ -1,0 +1,26 @@
+---
+description: SOLID principles for Happy365 TypeScript code
+alwaysApply: true
+---
+
+# SOLID
+
+Apply these on every backend and frontend change.
+
+- **S — Single responsibility:** one reason to change per file/class. Controllers handle HTTP. Services run use cases. Repositories persist. Screens render. Hooks own screen state.
+- **O — Open/closed:** add behavior with a new module, provider, or feature hook. Do not grow a controller or screen into a catch-all.
+- **L — Liskov:** repository and API implementations must honor their interface contracts, including empty and error results.
+- **I — Interface segregation:** keep interfaces small (`TaskCatalogRepository`, `AssignmentRepository`). Do not create a god repository.
+- **D — Dependency inversion:** services depend on repository interfaces via injection tokens. UI depends on hooks and API functions, not on `fetch` details.
+
+```ts
+// BAD: controller picks today's task
+getToday() {
+  return TASK_CATALOG[0];
+}
+
+// GOOD: controller delegates
+getToday() {
+  return this.tasksService.getToday();
+}
+```

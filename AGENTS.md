@@ -37,7 +37,7 @@ Happy365 is a multi-platform wellbeing app that assigns small, science-informed 
 
 1. **PM** frames the problem and acceptance criteria.
 2. **Psychologist** validates wellbeing content and risk language.
-3. **Frontend / Backend** implement against matching API contracts (`backend` DTOs/models ↔ `frontend/src/types.ts`).
+3. **Frontend / Backend** implement against matching API contracts (`backend` DTOs ↔ `frontend/src/types/api.ts`).
 4. **QA** verifies behavior, empty states, and recovery paths before merge.
 5. Prefer parallel workstreams; sync on shared contracts first.
 

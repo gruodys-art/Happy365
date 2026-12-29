@@ -6,13 +6,13 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { CompleteAssignmentDto } from "./dto/complete-assignment.dto";
+import { CompleteAssignmentDto } from "../dto/complete-assignment.dto";
 import {
   CompleteAssignmentResponseDto,
   TasksResponseDto,
   TodayResponseDto,
-} from "./models/task.models";
-import { TasksService } from "./tasks.service";
+} from "../dto/task.dto";
+import { TasksService } from "../services/tasks.service";
 
 @ApiTags("Tasks")
 @Controller()

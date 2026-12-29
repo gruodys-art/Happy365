@@ -1,10 +1,10 @@
 import {
-  HappinessTaskDto,
   TaskCategory,
   TaskDifficulty,
-} from "./models/task.models";
+} from "../domain/task.enums";
+import { HappinessTask } from "../domain/task.types";
 
-export const TASK_CATALOG: HappinessTaskDto[] = [
+export const TASK_CATALOG: HappinessTask[] = [
   {
     id: "gratitude-three",
     title: "Name three good things",
