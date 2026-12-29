@@ -1,6 +1,6 @@
 # happy365-swarm
 
-Deployable Agent SDK orchestrator for Happy365. Delegates to five specialist subagents:
+Deployable Agent SDK orchestrator for Happy365. Canonical instructions live in the repository-root `AGENTS.md` and `.cursor/rules/`. This package delegates to five specialist subagents:
 
 - `creative-pm`
 - `psychologist`

@@ -38,8 +38,24 @@ Happy365 is a multi-platform wellbeing app that assigns small, science-informed 
 1. **PM** frames the problem and acceptance criteria.
 2. **Psychologist** validates wellbeing content and risk language.
 3. **Frontend / Backend** implement against matching API contracts (`backend` DTOs ↔ `frontend/src/types/api.ts`).
-4. **QA** verifies behavior, empty states, recovery paths, and UI at `320×568`, `375×667`, `447×442`, and `1280×800` before merge.
+4. **QA** verifies behavior, empty states, and recovery paths before merge.
 5. Prefer parallel workstreams; sync on shared contracts first.
+
+## Canonical instructions
+
+Read the source files. Other instruction files only point here.
+
+| Concern | Source of truth |
+| --- | --- |
+| Product, safety, swarm | `AGENTS.md` |
+| SOLID | `.cursor/rules/solid.mdc` |
+| Folder structure | `.cursor/rules/clean-architecture.mdc` |
+| Frontend | `.cursor/rules/frontend-developer.mdc` |
+| Backend | `.cursor/rules/backend-developer.mdc` |
+| QA | `.cursor/rules/qa.mdc` |
+| Psychologist | `.cursor/rules/psychologist.mdc` |
+| Creative PM | `.cursor/rules/creative-pm.mdc` |
+| Viewport checks | `.cursor/rules/responsive-verification.mdc` |
 
 ## Repo map
 

@@ -37,4 +37,4 @@ From the repo root you can also run `npm run dev:backend` / `npm run dev:fronten
 
 ## Personas
 
-Specialists for building Happy365 live in `.cursor/agents/` — see [AGENTS.md](./AGENTS.md).
+Specialists for building Happy365 live in `.cursor/agents/`. Canonical product and engineering instructions are in [AGENTS.md](./AGENTS.md) and [`.cursor/rules/`](./.cursor/rules/).

@@ -12,6 +12,8 @@ alwaysApply: false
 - Domain files stay framework-free. Persistence stays behind repository interfaces so in-memory stores can be swapped later.
 - Never commit secrets; configure via environment.
 - Build with `npm run build` (Nest CLI → `dist/`).
+- Follow `AGENTS.md` and `.cursor/rules/clean-architecture.mdc`.
+- Coordinate with frontend before breaking API changes.
 
 ```ts
 // BAD
