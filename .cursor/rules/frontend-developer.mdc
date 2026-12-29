@@ -12,3 +12,4 @@ alwaysApply: false
 - Always design loading, empty, and error states.
 - Use `src/theme/colors.ts` instead of new hardcoded hex values.
 - Calm UI; no urgency dark patterns.
+- Before handing back UI updates, verify `320×568`, `375×667`, `447×442`, and `1280×800`. Confirm wrapping, no horizontal overflow, and that primary actions stay reachable.

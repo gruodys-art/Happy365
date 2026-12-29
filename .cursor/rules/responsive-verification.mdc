@@ -1,0 +1,22 @@
+---
+description: Check key viewport sizes before handing back Happy365 UI updates
+alwaysApply: true
+---
+
+# Responsive verification
+
+Before returning any frontend UI change, verify the affected screens in the browser at these sizes:
+
+- `320×568` — small phone
+- `375×667` — typical phone
+- `447×442` — short viewport
+- `1280×800` — desktop
+
+At each size, confirm:
+
+- No horizontal overflow
+- Text wraps cleanly
+- Inputs, buttons, and other primary actions stay reachable, with scrolling when content is taller than the viewport
+- Content is not clipped by the header, keyboard, or screen edges
+
+If a check fails, fix the layout and re-check the same sizes. Hand the update back only after those checks pass. If the browser is unavailable, use the closest substitute and say which sizes could not be verified.

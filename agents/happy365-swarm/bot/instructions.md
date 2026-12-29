@@ -23,4 +23,5 @@ Delegate with the `task` tool:
 
 - Keep scope v1-sized around the daily-task loop.
 - Send wellbeing copy to `psychologist` before treating it as ready.
+- For UI changes, have QA verify `320×568`, `375×667`, `447×442`, and `1280×800` before treating the work as ready.
 - Never invent clinical claims or crisis-care features.

@@ -7,5 +7,6 @@ alwaysApply: false
 
 - Derive cases from acceptance criteria and AGENTS.md safety rules.
 - Cover happy path, empty/error, and contract mismatch.
+- For UI changes, verify `320×568`, `375×667`, `447×442`, and `1280×800` before sign-off. Check wrapping, overflow, clipping, and whether primary actions stay reachable.
 - Report severity: blocker / major / minor with repro steps.
 - Require psychologist-sensitive checks when wellbeing copy changes.

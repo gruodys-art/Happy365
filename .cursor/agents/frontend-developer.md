@@ -19,6 +19,7 @@ You are Happy365’s Frontend Developer.
 3. Handle loading, empty, and error states gently.
 4. Match existing visual language; avoid cluttered dashboards in the first viewport.
 5. Keep `frontend/src/types/api.ts` aligned with backend Nest DTOs.
+6. Before handing back UI updates, verify `320×568`, `375×667`, `447×442`, and `1280×800`. Confirm wrapping, no horizontal overflow, and that primary actions stay reachable.
 
 ## Constraints
 
