@@ -1,11 +1,16 @@
+import type { ReactNode } from "react";
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useToday } from "../src/features/today/useToday";
 import { colors } from "../src/theme/colors";
 
@@ -23,73 +28,109 @@ export default function TodayScreen() {
 
   if (loading) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator color={colors.ink} />
-        <Text style={styles.muted}>Loading today’s practice…</Text>
-      </View>
+      <ScreenShell>
+        <View style={styles.centered}>
+          <ActivityIndicator color={colors.ink} />
+          <Text style={styles.muted}>Loading today’s practice…</Text>
+        </View>
+      </ScreenShell>
     );
   }
 
   if (error && !data) {
     return (
-      <View style={styles.centered}>
-        <Text style={styles.error}>{error}</Text>
-        <Pressable style={styles.button} onPress={() => void load()}>
-          <Text style={styles.buttonText}>Try again</Text>
-        </Pressable>
-      </View>
+      <ScreenShell>
+        <View style={styles.centered}>
+          <Text style={styles.error}>{error}</Text>
+          <Pressable style={styles.button} onPress={() => void load()}>
+            <Text style={styles.buttonText}>Try again</Text>
+          </Pressable>
+        </View>
+      </ScreenShell>
     );
   }
 
   if (!data) {
     return (
-      <View style={styles.centered}>
-        <Text style={styles.muted}>No task for today yet.</Text>
-      </View>
+      <ScreenShell>
+        <View style={styles.centered}>
+          <Text style={styles.muted}>No task for today yet.</Text>
+        </View>
+      </ScreenShell>
     );
   }
 
   const done = data.assignment.status === "completed";
 
   return (
-    <View style={styles.screen}>
-      <Text style={styles.brand}>Happy365</Text>
-      <Text style={styles.kicker}>{data.date}</Text>
-      <Text style={styles.title}>{data.task.title}</Text>
-      <Text style={styles.body}>{data.task.description}</Text>
-      <Text style={styles.meta}>
-        {data.task.estimatedMinutes} min · {data.task.category} · streak {data.streak}
-      </Text>
-
-      <Text style={styles.label}>Optional reflection</Text>
-      <TextInput
-        style={styles.input}
-        value={note}
-        onChangeText={setNote}
-        editable={!done}
-        multiline
-        placeholder="How did that feel?"
-        placeholderTextColor={colors.placeholder}
-      />
-
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-
-      <Pressable
-        style={[styles.button, (done || completing) && styles.buttonDisabled]}
-        disabled={done || completing}
-        onPress={() => void onComplete()}
+    <ScreenShell>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <Text style={styles.buttonText}>
-          {done ? "Completed for today" : completing ? "Saving…" : "Mark complete"}
-        </Text>
-      </Pressable>
-    </View>
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={styles.brand}>Happy365</Text>
+          <Text style={styles.kicker}>{data.date}</Text>
+          <Text style={styles.title}>{data.task.title}</Text>
+          <Text style={styles.body}>{data.task.description}</Text>
+          <Text style={styles.meta}>
+            {data.task.estimatedMinutes} min · {data.task.category} · streak{" "}
+            {data.streak}
+          </Text>
+
+          <Text style={styles.label}>Optional reflection</Text>
+          <TextInput
+            style={styles.input}
+            value={note}
+            onChangeText={setNote}
+            editable={!done}
+            multiline
+            placeholder="How did that feel?"
+            placeholderTextColor={colors.placeholder}
+          />
+
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+
+          <Pressable
+            style={[styles.button, (done || completing) && styles.buttonDisabled]}
+            disabled={done || completing}
+            onPress={() => void onComplete()}
+          >
+            <Text style={styles.buttonText}>
+              {done ? "Completed for today" : completing ? "Saving…" : "Mark complete"}
+            </Text>
+          </Pressable>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ScreenShell>
+  );
+}
+
+function ScreenShell({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
+      {children}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
+  safe: {
     flex: 1,
+    backgroundColor: colors.background,
+  },
+  flex: {
+    flex: 1,
+  },
+  content: {
+    width: "100%",
+    maxWidth: 640,
+    alignSelf: "center",
+    flexGrow: 1,
     paddingHorizontal: 24,
     paddingTop: 28,
     paddingBottom: 40,
@@ -97,6 +138,9 @@ const styles = StyleSheet.create({
   },
   centered: {
     flex: 1,
+    width: "100%",
+    maxWidth: 640,
+    alignSelf: "center",
     alignItems: "center",
     justifyContent: "center",
     padding: 24,
@@ -135,6 +179,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   input: {
+    width: "100%",
     minHeight: 96,
     borderWidth: 1,
     borderColor: colors.inputBorder,
