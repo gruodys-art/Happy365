@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccountControls } from "../src/features/auth/AccountControls";
 import { MoodCheckIn } from "../src/features/check-in/MoodCheckIn";
 import { SupportNote } from "../src/features/check-in/SupportNote";
 import { useToday } from "../src/features/today/useToday";
@@ -85,6 +86,7 @@ export default function TodayScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <Text style={styles.brand}>Happy365</Text>
+          <AccountControls />
           <Text style={styles.kicker}>{data.date}</Text>
           <Text style={styles.title}>{data.task.title}</Text>
           <Text style={styles.body}>{data.task.description}</Text>

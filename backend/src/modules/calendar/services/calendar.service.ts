@@ -25,7 +25,11 @@ export class CalendarService {
     private readonly assignmentRepository: AssignmentRepository,
   ) {}
 
-  getCalendar(from: string, to: string): CalendarResult {
+  async getCalendar(
+    userId: string,
+    from: string,
+    to: string,
+  ): Promise<CalendarResult> {
     try {
       assertCalendarRange(from, to);
     } catch (error) {
@@ -34,7 +38,11 @@ export class CalendarService {
 
     const today = todayIsoDate();
     const catalog = this.taskCatalogRepository.findAll();
-    const assignments = this.assignmentRepository.findInRange(from, to);
+    const assignments = await this.assignmentRepository.findInRange(
+      userId,
+      from,
+      to,
+    );
 
     return {
       today,

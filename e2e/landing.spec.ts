@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { prepareGuestPage } from "./helpers";
 
 test.describe("landing spec", () => {
+  test.beforeEach(async ({ page }) => {
+    await prepareGuestPage(page);
+  });
+
   test("a visitor can read the welcome and start today's practice", async ({
     page,
   }) => {
@@ -36,6 +41,17 @@ test.describe("landing spec", () => {
       page.getByText(
         "A wellness companion for daily habits. Not therapy or medical care.",
       ),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "You can keep going on this browser, or sign in with Google to use the same days on another device.",
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Saved on this browser", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue with Google" }),
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Begin today’s practice" }).click();

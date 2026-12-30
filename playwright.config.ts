@@ -37,6 +37,10 @@ export default defineConfig({
       url: "http://localhost:8081",
       reuseExistingServer,
       timeout: 180_000,
+      env: {
+        ...process.env,
+        EXPO_PUBLIC_HAPPY365_E2E: "1",
+      },
     },
   ],
 });

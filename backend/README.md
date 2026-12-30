@@ -32,7 +32,10 @@ Spec scenario tests run from the repo root with `npm test`.
 
 - `GET /health`
 - `GET /tasks`
-- `GET /today`
+- `POST /auth/google` — `{ idToken, browserId? }` optional Google sign-in
+- `POST /auth/logout` — requires `Authorization: Bearer <sessionToken>`
+- `GET /auth/me` — guest or Google identity
+- `GET /today` — requires `X-Browser-Id` or a Google session
 - `POST /today/complete` — `{ reflectionNote?, mood? }`
 - `PUT /today/mood` — `{ mood: 1-5 }` optional daily check-in; does not complete the task
 - `GET /calendar?from=YYYY-MM-DD&to=YYYY-MM-DD` — history, today’s status, and future task previews
@@ -72,4 +75,6 @@ src/
 - Controllers handle HTTP only and delegate to services.
 - Services run use cases and depend on repository interfaces.
 - Domain holds pure types and functions.
-- Repositories own persistence. In-memory implementations are the current default.
+- Repositories own persistence. Assignments, users, and sessions are stored in SQL: SQLite locally, PostgreSQL when `DATABASE_URL` is set.
+- Guest requests send `X-Browser-Id`. Signed-in requests send `Authorization: Bearer <sessionToken>`.
+- Optional Google sign-in needs `GOOGLE_CLIENT_ID`. Local data lives in `backend/data/`.

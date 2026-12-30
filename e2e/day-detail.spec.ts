@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import {
   API_URL,
+  guestHeaders,
+  prepareGuestPage,
   resetApp,
   seedAssignment,
   shiftDate,
@@ -8,8 +10,9 @@ import {
 } from "./helpers";
 
 test.describe("day-detail spec", () => {
-  test.beforeEach(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     await resetApp(request);
+    await prepareGuestPage(page);
   });
 
   test("a quiet past day uses gentle copy and can return to the calendar", async ({
@@ -57,7 +60,9 @@ test.describe("day-detail spec", () => {
     await expect(page.getByText("This day is still ahead.")).toBeVisible();
     await expect(page.getByText("A quiet day")).toHaveCount(0);
 
-    const detail = await request.get(`${API_URL}/days/${future}`);
+    const detail = await request.get(`${API_URL}/days/${future}`, {
+      headers: guestHeaders(),
+    });
     expect((await detail.json()).assignment).toBeNull();
   });
 
@@ -85,7 +90,9 @@ test.describe("day-detail spec", () => {
     await page.getByRole("button", { name: "Try again" }).click();
     await expect(page.getByText("Nothing noted. That is okay.")).toBeVisible();
 
-    const invalid = await request.get(`${API_URL}/days/30-12-2026`);
+    const invalid = await request.get(`${API_URL}/days/30-12-2026`, {
+      headers: guestHeaders(),
+    });
     expect(invalid.status()).toBe(400);
     expect((await invalid.json()).message).toBe("Date must be YYYY-MM-DD.");
   });

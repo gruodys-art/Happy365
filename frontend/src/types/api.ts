@@ -90,3 +90,36 @@ export interface DayDetailResponse {
   task: HappinessTask;
   assignment: DailyAssignment | null;
 }
+
+export interface GoogleLoginRequest {
+  idToken: string;
+  browserId?: string;
+}
+
+export interface GoogleUser {
+  id: string;
+  kind: "google";
+  email?: string;
+  displayName?: string;
+}
+
+export interface GoogleLoginResponse {
+  sessionToken: string;
+  user: GoogleUser;
+}
+
+export interface GuestMeResponse {
+  kind: "guest";
+  browserId: string;
+}
+
+export interface GoogleMeResponse {
+  kind: "google";
+  user: GoogleUser;
+}
+
+export type AuthMeResponse = GuestMeResponse | GoogleMeResponse;
+
+export interface LogoutResponse {
+  ok: true;
+}

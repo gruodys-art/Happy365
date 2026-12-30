@@ -25,6 +25,9 @@ A person may want to note how today feels without turning that into a requiremen
 - Mood history charts
 - Clinical mood assessment or diagnosis
 - Check-in on past days
+- Required login before an optional check-in
+
+Mood is stored on the identified user’s assignment. Identity rules are specified in [`google-login`](../google-login/spec.md).
 
 ## User stories
 
@@ -77,6 +80,9 @@ Response:
 Errors:
 
 - 400 invalid mood
+- 401 identity missing or invalid
+
+`PUT /today/mood` requires a valid session or `browserId`. Response shape stays as shipped. See [`google-login`](../google-login/spec.md).
 
 ## Wellbeing and safety
 

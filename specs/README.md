@@ -43,5 +43,6 @@ A spec is not required for bug fixes that restore current shipped behavior, refa
 | [`calendar/spec.md`](./calendar/spec.md) | Month view of practice, check-ins, and upcoming days |
 | [`day-detail/spec.md`](./day-detail/spec.md) | One past or future day |
 | [`api-health/spec.md`](./api-health/spec.md) | `GET /health` and API docs |
+| [`google-login/spec.md`](./google-login/spec.md) | Optional website Google sign-in, guest `browserId`, and SQL persistence |
 
 Canonical process: `AGENTS.md` and `.cursor/rules/spec-driven-development.mdc`.

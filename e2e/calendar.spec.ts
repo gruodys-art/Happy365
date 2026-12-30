@@ -1,9 +1,17 @@
 import { expect, test } from "@playwright/test";
-import { API_URL, resetApp, shiftDate, utcToday } from "./helpers";
+import {
+  API_URL,
+  guestHeaders,
+  prepareGuestPage,
+  resetApp,
+  shiftDate,
+  utcToday,
+} from "./helpers";
 
 test.describe("calendar spec", () => {
-  test.beforeEach(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     await resetApp(request);
+    await prepareGuestPage(page);
   });
 
   test("Your days shows a quiet month and opens today or another day", async ({
@@ -82,27 +90,36 @@ test.describe("calendar spec", () => {
     const future = shiftDate(today, 1);
     const calendar = await request.get(
       `${API_URL}/calendar?from=${today}&to=${future}`,
+      { headers: guestHeaders() },
     );
     const body = await calendar.json();
     const futureDay = body.days.find((day: { date: string }) => day.date === future);
     expect(futureDay.status).toBeNull();
 
-    const day = await request.get(`${API_URL}/days/${future}`);
+    const day = await request.get(`${API_URL}/days/${future}`, {
+      headers: guestHeaders(),
+    });
     expect((await day.json()).assignment).toBeNull();
 
     expect(
       (
-        await request.get(`${API_URL}/calendar?from=2026-13-40&to=2026-12-30`)
+        await request.get(`${API_URL}/calendar?from=2026-13-40&to=2026-12-30`, {
+          headers: guestHeaders(),
+        })
       ).status(),
     ).toBe(400);
     expect(
       (
-        await request.get(`${API_URL}/calendar?from=2026-12-30&to=2026-12-01`)
+        await request.get(`${API_URL}/calendar?from=2026-12-30&to=2026-12-01`, {
+          headers: guestHeaders(),
+        })
       ).status(),
     ).toBe(400);
     expect(
       (
-        await request.get(`${API_URL}/calendar?from=2026-12-01&to=2027-01-12`)
+        await request.get(`${API_URL}/calendar?from=2026-12-01&to=2027-01-12`, {
+          headers: guestHeaders(),
+        })
       ).status(),
     ).toBe(400);
   });

@@ -25,6 +25,8 @@ npm run dev
 
 API runs at `http://localhost:8787`. Swagger docs: `http://localhost:8787/docs`.
 
+The website works as a guest with a browser identity. Optional Google sign-in needs a Google OAuth web client ID in both `GOOGLE_CLIENT_ID` (API) and `EXPO_PUBLIC_GOOGLE_CLIENT_ID` (website). Local API data is stored in SQLite under `backend/data/`. Production uses Cloud SQL Postgres through `DATABASE_URL`.
+
 ### Frontend
 
 ```bash

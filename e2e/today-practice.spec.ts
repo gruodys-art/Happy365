@@ -1,9 +1,18 @@
 import { expect, test } from "@playwright/test";
-import { API_URL, apiPath, openToday, resetApp, utcToday } from "./helpers";
+import {
+  API_URL,
+  apiPath,
+  guestHeaders,
+  openToday,
+  prepareGuestPage,
+  resetApp,
+  utcToday,
+} from "./helpers";
 
 test.describe("today-practice spec", () => {
-  test.beforeEach(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     await resetApp(request);
+    await prepareGuestPage(page);
   });
 
   test("opening Today assigns one practice and shows the support note", async ({
@@ -12,7 +21,9 @@ test.describe("today-practice spec", () => {
   }) => {
     await openToday(page);
 
-    const today = await request.get(`${API_URL}/today`);
+    const today = await request.get(`${API_URL}/today`, {
+      headers: guestHeaders(),
+    });
     const body = await today.json();
 
     await expect(page.getByText("Happy365", { exact: true })).toBeVisible();
@@ -116,26 +127,35 @@ test.describe("today-practice spec", () => {
   test("completing twice does not raise the streak, and invalid complete is rejected", async ({
     request,
   }) => {
-    const missing = await request.post(`${API_URL}/today/complete`, { data: {} });
+    const missing = await request.post(`${API_URL}/today/complete`, {
+      data: {},
+      headers: guestHeaders(),
+    });
     expect(missing.status()).toBe(404);
     expect((await missing.json()).message).toBe(
       "No assignment for today. Call GET /today first.",
     );
 
-    await request.get(`${API_URL}/today`);
+    await request.get(`${API_URL}/today`, { headers: guestHeaders() });
     const oversized = await request.post(`${API_URL}/today/complete`, {
       data: { reflectionNote: "x".repeat(2001) },
+      headers: guestHeaders(),
     });
     expect(oversized.status()).toBe(400);
 
     const invalidMood = await request.post(`${API_URL}/today/complete`, {
       data: { mood: 9 },
+      headers: guestHeaders(),
     });
     expect(invalidMood.status()).toBe(400);
 
-    const first = await request.post(`${API_URL}/today/complete`, { data: {} });
+    const first = await request.post(`${API_URL}/today/complete`, {
+      data: {},
+      headers: guestHeaders(),
+    });
     const second = await request.post(`${API_URL}/today/complete`, {
       data: { reflectionNote: "ignored" },
+      headers: guestHeaders(),
     });
     expect((await first.json()).streak).toBe(1);
     expect((await second.json()).streak).toBe(1);

@@ -45,3 +45,9 @@ variable "artifact_repository_id" {
   type        = string
   default     = "happy365"
 }
+
+variable "google_client_id" {
+  description = "Public Google OAuth web client ID for optional website sign-in."
+  type        = string
+  default     = ""
+}

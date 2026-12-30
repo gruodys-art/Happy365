@@ -1,9 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { API_URL, openToday, resetApp } from "./helpers";
+import {
+  API_URL,
+  guestHeaders,
+  openToday,
+  prepareGuestPage,
+  resetApp,
+} from "./helpers";
 
 test.describe("mood-check-in spec", () => {
-  test.beforeEach(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     await resetApp(request);
+    await prepareGuestPage(page);
   });
 
   test("check-in is optional and can be skipped", async ({ page }) => {
@@ -41,7 +48,9 @@ test.describe("mood-check-in spec", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Happy, 5 of 5" }).click();
-    const today = await request.get(`${API_URL}/today`);
+    const today = await request.get(`${API_URL}/today`, {
+      headers: guestHeaders(),
+    });
     const body = await today.json();
     expect(body.assignment.mood).toBe(5);
     expect(body.assignment.status).toBe("assigned");
@@ -89,15 +98,26 @@ test.describe("mood-check-in spec", () => {
   test("invalid mood is rejected and a first check-in creates today's assignment", async ({
     request,
   }) => {
-    expect((await request.put(`${API_URL}/today/mood`, { data: {} })).status()).toBe(
-      400,
-    );
     expect(
-      (await request.put(`${API_URL}/today/mood`, { data: { mood: 0 } })).status(),
+      (
+        await request.put(`${API_URL}/today/mood`, {
+          data: {},
+          headers: guestHeaders(),
+        })
+      ).status(),
+    ).toBe(400);
+    expect(
+      (
+        await request.put(`${API_URL}/today/mood`, {
+          data: { mood: 0 },
+          headers: guestHeaders(),
+        })
+      ).status(),
     ).toBe(400);
 
     const saved = await request.put(`${API_URL}/today/mood`, {
       data: { mood: 4 },
+      headers: guestHeaders(),
     });
     expect(saved.ok()).toBeTruthy();
     const body = await saved.json();

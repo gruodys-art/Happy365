@@ -2,7 +2,10 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
 export function configureApp(app: INestApplication): void {
-  app.enableCors();
+  app.enableCors({
+    origin: true,
+    allowedHeaders: ["Content-Type", "Authorization", "X-Browser-Id"],
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,8 +21,10 @@ export function configureApp(app: INestApplication): void {
     )
     .setVersion("0.0.1")
     .addTag("Health", "Service health checks")
+    .addTag("Auth", "Guest browser identity and optional Google sign-in")
     .addTag("Tasks", "Task catalog and daily assignments")
     .addTag("Calendar", "Practice history, check-ins, and upcoming tasks")
+    .addBearerAuth()
     .addServer("http://localhost:8787", "Local development")
     .build();
 

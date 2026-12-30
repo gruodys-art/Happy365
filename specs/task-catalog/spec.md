@@ -24,6 +24,9 @@ Happy365 needs a small set of doable daily practices across gratitude, connectio
 - Catalog editing UI
 - More than the six shipped tasks
 - Frontend catalog browser (`GET /tasks` is API-only today)
+- Requiring identity to read the catalog
+
+`GET /tasks` stays public. See [`google-login`](../google-login/spec.md).
 
 ## User stories
 

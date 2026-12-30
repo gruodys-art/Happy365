@@ -12,7 +12,7 @@ npm start
 
 Start the backend first (`cd backend && npm run dev`) so `http://localhost:8787` is available.
 
-API URL is set in `app.json` under `expo.extra.apiUrl`.
+API URL is set in `app.json` under `expo.extra.apiUrl`. Optional Google sign-in uses `EXPO_PUBLIC_GOOGLE_CLIENT_ID`. Without that value, guest mode still works and the website shows that Google sign-in is unavailable.
 
 ## Structure
 
@@ -27,9 +27,11 @@ frontend/
   src/
     api/
       client.ts          # API_URL + request helper
+      auth.api.ts        # Google login, session, and current identity
       tasks.api.ts       # fetchToday, completeToday, saveTodayMood, fetchDay
       calendar.api.ts    # fetchCalendar
     features/
+      auth/              # browser identity, Google sign-in, account controls
       today/
         useToday.ts      # today-loop state and handlers
       check-in/

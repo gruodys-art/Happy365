@@ -1,6 +1,7 @@
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccountControls } from "../src/features/auth/AccountControls";
 import { colors } from "../src/theme/colors";
 
 const STEPS = [
@@ -59,6 +60,8 @@ export default function LandingScreen() {
             <Text style={styles.secondaryButtonText}>Your days</Text>
           </Pressable>
         </Link>
+
+        <AccountControls />
 
         <Text style={styles.note}>
           A wellness companion for daily habits. Not therapy or medical care.

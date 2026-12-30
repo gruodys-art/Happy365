@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchDay } from "../../api/tasks.api";
 import type { DayDetailResponse } from "../../types/api";
+import { useAuth } from "../auth/AuthProvider";
 
 export function useDayDetail(date: string | undefined) {
+  const { identityKey } = useAuth();
   const [data, setData] = useState<DayDetailResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -28,7 +30,7 @@ export function useDayDetail(date: string | undefined) {
 
   useEffect(() => {
     void load();
-  }, [load]);
+  }, [load, identityKey]);
 
   return { data, error, loading, load };
 }

@@ -26,6 +26,9 @@ From the calendar, a person should be able to open one past or future day and se
 - Completing or checking in on a past day
 - Editing a stored reflection
 - Creating an assignment when opening a past or future day
+- Required login to open a day
+
+Day data is scoped to the identified user. Identity rules are specified in [`google-login`](../google-login/spec.md).
 
 ## User stories
 
@@ -83,6 +86,9 @@ Response:
 Errors:
 
 - 400 Date must be YYYY-MM-DD.
+- 401 identity missing or invalid
+
+`GET /days/:date` requires a valid session or `browserId`. Response shape stays as shipped. See [`google-login`](../google-login/spec.md).
 
 ## Wellbeing and safety
 

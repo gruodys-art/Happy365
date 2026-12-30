@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { API_URL, openToday, resetApp } from "./helpers";
+import {
+  API_URL,
+  guestHeaders,
+  openToday,
+  prepareGuestPage,
+  resetApp,
+} from "./helpers";
 
 const EXPECTED_TASKS = [
   {
@@ -59,8 +65,9 @@ const EXPECTED_TASKS = [
 ];
 
 test.describe("task-catalog spec", () => {
-  test.beforeEach(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     await resetApp(request);
+    await prepareGuestPage(page);
   });
 
   test("the catalog lists the six shipped practices", async ({ request }) => {
@@ -73,8 +80,12 @@ test.describe("task-catalog spec", () => {
     page,
     request,
   }) => {
-    const first = await request.get(`${API_URL}/today`);
-    const second = await request.get(`${API_URL}/today`);
+    const first = await request.get(`${API_URL}/today`, {
+      headers: guestHeaders(),
+    });
+    const second = await request.get(`${API_URL}/today`, {
+      headers: guestHeaders(),
+    });
     const firstBody = await first.json();
     const secondBody = await second.json();
 

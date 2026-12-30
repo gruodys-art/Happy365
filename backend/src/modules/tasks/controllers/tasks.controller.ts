@@ -1,11 +1,17 @@
-import { Body, Controller, Get, Param, Post, Put } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post, Put, UseGuards } from "@nestjs/common";
 import {
   ApiBadRequestResponse,
+  ApiBearerAuth,
+  ApiHeader,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
+  ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
+import { CurrentIdentity } from "../../auth/decorators/current-identity.decorator";
+import { RequestIdentity } from "../../auth/domain/identity";
+import { IdentityGuard } from "../../auth/guards/identity.guard";
 import { CompleteAssignmentDto } from "../dto/complete-assignment.dto";
 import { SaveMoodDto } from "../dto/save-mood.dto";
 import {
@@ -34,17 +40,26 @@ export class TasksController {
   }
 
   @Get("today")
+  @UseGuards(IdentityGuard)
+  @ApiBearerAuth()
+  @ApiHeader({ name: "X-Browser-Id", required: false })
   @ApiOperation({
     summary: "Get today’s assignment",
     description:
       "Returns today’s happiness task and assignment. Creates an assignment if one does not exist yet.",
   })
   @ApiOkResponse({ type: TodayResponseDto })
-  getToday(): TodayResponseDto {
-    return this.tasksService.getToday();
+  @ApiUnauthorizedResponse({ description: "Identity missing or invalid" })
+  getToday(
+    @CurrentIdentity() identity: RequestIdentity,
+  ): Promise<TodayResponseDto> {
+    return this.tasksService.getToday(identity.userId);
   }
 
   @Post("today/complete")
+  @UseGuards(IdentityGuard)
+  @ApiBearerAuth()
+  @ApiHeader({ name: "X-Browser-Id", required: false })
   @ApiOperation({
     summary: "Complete today’s assignment",
     description:
@@ -52,17 +67,22 @@ export class TasksController {
   })
   @ApiOkResponse({ type: CompleteAssignmentResponseDto })
   @ApiBadRequestResponse({ description: "Invalid request body" })
+  @ApiUnauthorizedResponse({ description: "Identity missing or invalid" })
   @ApiNotFoundResponse({ description: "No assignment for today" })
   completeToday(
+    @CurrentIdentity() identity: RequestIdentity,
     @Body() dto: CompleteAssignmentDto = {},
-  ): CompleteAssignmentResponseDto {
-    return this.tasksService.completeToday({
+  ): Promise<CompleteAssignmentResponseDto> {
+    return this.tasksService.completeToday(identity.userId, {
       reflectionNote: dto.reflectionNote,
       mood: dto.mood as MoodScore | undefined,
     });
   }
 
   @Put("today/mood")
+  @UseGuards(IdentityGuard)
+  @ApiBearerAuth()
+  @ApiHeader({ name: "X-Browser-Id", required: false })
   @ApiOperation({
     summary: "Save today’s check-in",
     description:
@@ -70,11 +90,18 @@ export class TasksController {
   })
   @ApiOkResponse({ type: SaveMoodResponseDto })
   @ApiBadRequestResponse({ description: "Invalid mood value" })
-  saveTodayMood(@Body() dto: SaveMoodDto): SaveMoodResponseDto {
-    return this.tasksService.saveTodayMood(dto.mood);
+  @ApiUnauthorizedResponse({ description: "Identity missing or invalid" })
+  saveTodayMood(
+    @CurrentIdentity() identity: RequestIdentity,
+    @Body() dto: SaveMoodDto,
+  ): Promise<SaveMoodResponseDto> {
+    return this.tasksService.saveTodayMood(identity.userId, dto.mood);
   }
 
   @Get("days/:date")
+  @UseGuards(IdentityGuard)
+  @ApiBearerAuth()
+  @ApiHeader({ name: "X-Browser-Id", required: false })
   @ApiOperation({
     summary: "Get one calendar day",
     description:
@@ -82,7 +109,11 @@ export class TasksController {
   })
   @ApiOkResponse({ type: DayDetailResponseDto })
   @ApiBadRequestResponse({ description: "Invalid date" })
-  getDay(@Param("date") date: string): DayDetailResponseDto {
-    return this.tasksService.getDay(date);
+  @ApiUnauthorizedResponse({ description: "Identity missing or invalid" })
+  getDay(
+    @CurrentIdentity() identity: RequestIdentity,
+    @Param("date") date: string,
+  ): Promise<DayDetailResponseDto> {
+    return this.tasksService.getDay(identity.userId, date);
   }
 }

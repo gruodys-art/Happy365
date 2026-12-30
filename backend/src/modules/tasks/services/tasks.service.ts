@@ -42,20 +42,23 @@ export class TasksService {
     return { tasks: this.taskCatalogRepository.findAll() };
   }
 
-  getToday(): TodayResult {
-    const { date, assignment, task } = this.ensureTodayAssignment();
+  async getToday(userId: string): Promise<TodayResult> {
+    const { date, assignment, task } = await this.ensureTodayAssignment(userId);
 
     return {
       date,
       assignment,
       task,
-      streak: this.assignmentRepository.getStreak(),
+      streak: await this.assignmentRepository.getStreak(userId),
     };
   }
 
-  completeToday(input: CompleteAssignmentInput): CompleteAssignmentResult {
+  async completeToday(
+    userId: string,
+    input: CompleteAssignmentInput,
+  ): Promise<CompleteAssignmentResult> {
     const date = todayIsoDate();
-    const assignment = this.assignmentRepository.findByDate(date);
+    const assignment = await this.assignmentRepository.findByDate(userId, date);
 
     if (!assignment) {
       throw new NotFoundException(
@@ -66,7 +69,7 @@ export class TasksService {
     if (assignment.status === AssignmentStatus.Completed) {
       return {
         assignment,
-        streak: this.assignmentRepository.getStreak(),
+        streak: await this.assignmentRepository.getStreak(userId),
       };
     }
 
@@ -78,34 +81,33 @@ export class TasksService {
       mood: input.mood ?? assignment.mood,
     };
 
-    this.assignmentRepository.save(updated);
-    this.assignmentRepository.incrementStreak();
+    await this.assignmentRepository.save(userId, updated);
 
     return {
       assignment: updated,
-      streak: this.assignmentRepository.getStreak(),
+      streak: await this.assignmentRepository.getStreak(userId),
     };
   }
 
-  saveTodayMood(mood: number): SaveMoodResult {
+  async saveTodayMood(userId: string, mood: number): Promise<SaveMoodResult> {
     const score = this.requireMoodScore(mood);
-    const { date, assignment } = this.ensureTodayAssignment();
+    const { date, assignment } = await this.ensureTodayAssignment(userId);
 
     const updated: DailyAssignment = {
       ...assignment,
       mood: score,
     };
 
-    this.assignmentRepository.save(updated);
+    await this.assignmentRepository.save(userId, updated);
 
     return {
       date,
       assignment: updated,
-      streak: this.assignmentRepository.getStreak(),
+      streak: await this.assignmentRepository.getStreak(userId),
     };
   }
 
-  getDay(date: string): DayDetailResult {
+  async getDay(userId: string, date: string): Promise<DayDetailResult> {
     if (!isIsoDate(date)) {
       throw new BadRequestException("Date must be YYYY-MM-DD.");
     }
@@ -113,7 +115,7 @@ export class TasksService {
     const today = todayIsoDate();
     const timing = timingForDate(date, today);
     const catalog = this.taskCatalogRepository.findAll();
-    const stored = this.assignmentRepository.findByDate(date);
+    const stored = await this.assignmentRepository.findByDate(userId, date);
     const task = this.resolveTask(date, catalog, stored);
 
     if (timing === "future") {
@@ -133,15 +135,15 @@ export class TasksService {
     };
   }
 
-  ensureTodayAssignment(): {
+  async ensureTodayAssignment(userId: string): Promise<{
     date: string;
     assignment: DailyAssignment;
     task: HappinessTask;
-  } {
+  }> {
     const date = todayIsoDate();
     const catalog = this.taskCatalogRepository.findAll();
     const task = pickTaskForDate(date, catalog);
-    const existing = this.assignmentRepository.findByDate(date);
+    const existing = await this.assignmentRepository.findByDate(userId, date);
 
     const assignment: DailyAssignment =
       existing ??
@@ -153,7 +155,7 @@ export class TasksService {
       } satisfies DailyAssignment);
 
     if (!existing) {
-      this.assignmentRepository.save(assignment);
+      await this.assignmentRepository.save(userId, assignment);
     }
 
     return { date, assignment, task };

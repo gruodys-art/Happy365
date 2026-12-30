@@ -19,6 +19,9 @@ Operators and local development need a simple way to confirm the Happy365 API is
 
 - Dependency checks, readiness probes, or metrics
 - Frontend health UI
+- Requiring identity for `GET /health`
+
+`GET /health` stays public. See [`google-login`](../google-login/spec.md).
 
 ## User stories
 

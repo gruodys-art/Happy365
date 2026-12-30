@@ -127,7 +127,7 @@ jobs:
       - name: Export web app
         run: |
           npm ci --prefix frontend
-          EXPO_PUBLIC_API_URL="${API_URL}" npm --prefix frontend run export:web
+          EXPO_PUBLIC_API_URL="${API_URL}" EXPO_PUBLIC_GOOGLE_CLIENT_ID="${{ vars.GOOGLE_CLIENT_ID }}" npm --prefix frontend run export:web
 
       - name: Deploy web app to Firebase Hosting
         run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project "${PROJECT_ID}" --non-interactive

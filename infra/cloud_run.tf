@@ -17,6 +17,13 @@ resource "google_cloud_run_v2_service" "api" {
       max_instance_count = 3
     }
 
+    volumes {
+      name = "cloudsql"
+      cloud_sql_instance {
+        instances = [google_sql_database_instance.api.connection_name]
+      }
+    }
+
     containers {
       image = "us-docker.pkg.dev/cloudrun/container/hello"
 
@@ -24,9 +31,29 @@ resource "google_cloud_run_v2_service" "api" {
         container_port = 8080
       }
 
+      volume_mounts {
+        name       = "cloudsql"
+        mount_path = "/cloudsql"
+      }
+
       env {
         name  = "NODE_ENV"
         value = "production"
+      }
+
+      env {
+        name  = "GOOGLE_CLIENT_ID"
+        value = var.google_client_id
+      }
+
+      env {
+        name = "DATABASE_URL"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.database_url.secret_id
+            version = "latest"
+          }
+        }
       }
 
       resources {
@@ -57,7 +84,12 @@ resource "google_cloud_run_v2_service" "api" {
     ]
   }
 
-  depends_on = [google_project_service.required]
+  depends_on = [
+    google_project_service.required,
+    google_secret_manager_secret_version.database_url,
+    google_secret_manager_secret_iam_member.api_database_url,
+    google_project_iam_member.api_cloudsql,
+  ]
 }
 
 resource "google_cloud_run_v2_service_iam_member" "public" {

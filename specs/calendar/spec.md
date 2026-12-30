@@ -28,6 +28,9 @@ People need a quiet way to look back at practice and check-ins, and to see what 
 - Year view or infinite history UI
 - Streak charts or gamified heatmaps
 - Creating assignments for future days
+- Required login to view the calendar
+
+Calendar data is scoped to the identified user. Identity rules are specified in [`google-login`](../google-login/spec.md).
 
 ## User stories
 
@@ -89,6 +92,9 @@ Errors:
 - 400 `from` and `to` must be valid `YYYY-MM-DD` dates
 - 400 `from` must be on or before `to`
 - 400 Calendar range cannot exceed 42 days
+- 401 identity missing or invalid
+
+`GET /calendar` and the bootstrap `GET /today` require a valid session or `browserId`. Response shapes stay as shipped. See [`google-login`](../google-login/spec.md).
 
 The calendar screen also calls `GET /today` once to learn the API’s current date.
 

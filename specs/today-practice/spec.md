@@ -27,8 +27,9 @@ The core loop is discovering one practice for today, optionally reflecting, and 
 - Skipping a practice as a stored status (enum value exists, unused)
 - Editing a completed reflection
 - Completing a past day
-- Auth or multi-user data
-- Durable persistence (current store is in-memory)
+- Required login or blocking Today behind Google sign-in
+
+Identity, optional Google sign-in, per-user data, and SQL persistence are specified in [`google-login`](../google-login/spec.md). Today’s assignment, completion, reflection, and streak rules stay as shipped, now scoped to the identified user.
 
 ## User stories
 
@@ -57,7 +58,7 @@ The core loop is discovering one practice for today, optionally reflecting, and 
 
 `GET /today`
 
-Creates today’s assignment if missing. Response:
+Requires a valid session or `browserId`. Creates today’s assignment if missing for the identified user. Response:
 
 ```json
 {
@@ -80,6 +81,10 @@ Creates today’s assignment if missing. Response:
 }
 ```
 
+Errors:
+
+- 401 identity missing or invalid
+
 `POST /today/complete`
 
 Body (both fields optional):
@@ -96,7 +101,10 @@ Response: `{ "assignment": DailyAssignment, "streak": number }`
 Errors:
 
 - 400 invalid body
+- 401 identity missing or invalid
 - 404 no assignment for today
+
+User-data requests require a valid session or `browserId`. See [`google-login`](../google-login/spec.md).
 
 Dates use UTC `YYYY-MM-DD` from `todayIsoDate()`.
 
@@ -112,6 +120,7 @@ Dates use UTC `YYYY-MM-DD` from `todayIsoDate()`.
 
 - Shipped streak increments by one on each first completion and never resets. It does not require consecutive days. Should a later spec change this to a consecutive-day streak?
 - “Today” is the UTC date, which can differ from the user’s local date near midnight.
+- Streak is now per identified user. The meaning stays a completion count.
 
 ## Automated tests
 
@@ -124,3 +133,5 @@ Dates use UTC `YYYY-MM-DD` from `todayIsoDate()`.
 - API: `GET /today`, `POST /today/complete`
 - Complete may include the mood already saved by the check-in feature.
 - Do not require a reflection or mood to complete.
+- Optional Google sign-in on Today is specified in [`google-login`](../google-login/spec.md) and must not block this core loop.
+- Persist assignments and streaks in SQL. Do not keep a shared in-memory assignment map.

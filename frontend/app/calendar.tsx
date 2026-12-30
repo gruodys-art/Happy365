@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccountControls } from "../src/features/auth/AccountControls";
 import { moodOptionFor } from "../src/features/check-in/moodOptions";
 import { dayNumber, monthTitle, weekdayLabels } from "../src/features/calendar/monthGrid";
 import { useCalendar } from "../src/features/calendar/useCalendar";
@@ -63,6 +64,7 @@ export default function CalendarScreen() {
         <Text style={styles.helper}>
           Days will appear here as you go. Quiet days belong here too.
         </Text>
+        <AccountControls />
 
         <View style={styles.monthBar}>
           <Pressable

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { completeToday, fetchToday, saveTodayMood } from "../../api/tasks.api";
 import type { MoodScore, TodayResponse } from "../../types/api";
+import { useAuth } from "../auth/AuthProvider";
 
 export function useToday() {
+  const { identityKey } = useAuth();
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -34,7 +36,7 @@ export function useToday() {
 
   useEffect(() => {
     void load();
-  }, [load]);
+  }, [load, identityKey]);
 
   async function onComplete() {
     setCompleting(true);

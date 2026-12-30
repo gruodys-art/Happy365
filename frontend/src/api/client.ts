@@ -1,13 +1,24 @@
 import Constants from "expo-constants";
+import { identityHeaders } from "../features/auth/identityStorage";
 
-const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
+const extra = Constants.expoConfig?.extra as
+  | { apiUrl?: string; googleClientId?: string; e2e?: boolean }
+  | undefined;
+
 export const API_URL = extra?.apiUrl ?? "http://localhost:8787";
+export const GOOGLE_CLIENT_ID =
+  process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID?.trim() ||
+  extra?.googleClientId?.trim() ||
+  "";
+export const IS_E2E =
+  process.env.EXPO_PUBLIC_HAPPY365_E2E === "1" || extra?.e2e === true;
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...identityHeaders(),
       ...(init?.headers ?? {}),
     },
   });
@@ -20,7 +31,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
-function readErrorMessage(text: string, status: number): string {
+export function readErrorMessage(text: string, status: number): string {
   if (!text) {
     return `Request failed (${status})`;
   }

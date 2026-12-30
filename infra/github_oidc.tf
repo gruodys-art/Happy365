@@ -47,7 +47,9 @@ locals {
     "roles/iam.workloadIdentityPoolAdmin",
     "roles/resourcemanager.projectIamAdmin",
     "roles/run.admin",
+    "roles/secretmanager.admin",
     "roles/serviceusage.serviceUsageAdmin",
+    "roles/cloudsql.admin",
     "roles/storage.admin",
   ]
 }

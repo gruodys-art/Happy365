@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchCalendar } from "../../api/calendar.api";
 import { fetchToday } from "../../api/tasks.api";
 import type { CalendarDay, CalendarResponse } from "../../types/api";
+import { useAuth } from "../auth/AuthProvider";
 import {
   buildMonthGrid,
   currentMonthCursor,
@@ -10,6 +11,7 @@ import {
 } from "./monthGrid";
 
 export function useCalendar() {
+  const { identityKey } = useAuth();
   const [today, setToday] = useState<string | null>(null);
   const [cursor, setCursor] = useState<MonthCursor | null>(null);
   const [data, setData] = useState<CalendarResponse | null>(null);
@@ -55,7 +57,7 @@ export function useCalendar() {
 
   useEffect(() => {
     void bootstrap();
-  }, [bootstrap]);
+  }, [bootstrap, identityKey]);
 
   useEffect(() => {
     if (cursor) {

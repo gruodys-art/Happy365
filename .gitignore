@@ -13,6 +13,7 @@ coverage/
 .cache/
 pnpm-lock.yaml
 backend/dist/
+backend/data/
 frontend/.expo/
 frontend/.expo-web-check/
 test-results/
