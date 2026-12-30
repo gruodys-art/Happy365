@@ -18,3 +18,6 @@ frontend/.expo-web-check/
 test-results/
 playwright-report/
 blob-report/
+.firebase/
+firebase-debug.log
+

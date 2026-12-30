@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm ci --prefix frontend
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build backend
+        run: npm --prefix backend run build
+
+      - name: Export web app
+        run: npm --prefix frontend run export:web
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run scenario tests
+        run: npm test
+        env:
+          CI: true
+
+  deploy:
+    name: Deploy to Google Cloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: happy365-ce6fc
+      REGION: europe-north1
+      SERVICE_NAME: happy365-api
+      ARTIFACT_REPOSITORY: happy365
+      WORKLOAD_IDENTITY_PROVIDER: projects/463290317442/locations/global/workloadIdentityPools/github/providers/github-oidc
+      SERVICE_ACCOUNT: github-deployer@happy365-ce6fc.iam.gserviceaccount.com
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.SERVICE_ACCOUNT }}
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.9.8
+          terraform_wrapper: false
+
+      - name: Apply Terraform
+        working-directory: infra
+        run: |
+          terraform init -input=false
+          terraform apply -input=false -auto-approve
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Build and push API image
+        run: |
+          IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${ARTIFACT_REPOSITORY}/api:${GITHUB_SHA}"
+          docker build -t "${IMAGE}" backend
+          docker push "${IMAGE}"
+          echo "IMAGE=${IMAGE}" >> "${GITHUB_ENV}"
+
+      - name: Deploy API to Cloud Run
+        run: |
+          gcloud run deploy "${SERVICE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${REGION}" \
+            --image="${IMAGE}" \
+            --quiet
+          API_URL="$(gcloud run services describe "${SERVICE_NAME}" --project="${PROJECT_ID}" --region="${REGION}" --format='value(status.url)')"
+          echo "API_URL=${API_URL}" >> "${GITHUB_ENV}"
+          curl --fail --silent --show-error "${API_URL}/health"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Export web app
+        run: |
+          npm ci --prefix frontend
+          EXPO_PUBLIC_API_URL="${API_URL}" npm --prefix frontend run export:web
+
+      - name: Deploy web app to Firebase Hosting
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project "${PROJECT_ID}" --non-interactive
