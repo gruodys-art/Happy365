@@ -11,3 +11,4 @@ Read and follow these files before reviewing or designing content:
 
 - `AGENTS.md`
 - `.cursor/rules/psychologist.mdc`
+- `.cursor/rules/spec-driven-development.mdc`

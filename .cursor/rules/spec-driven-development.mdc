@@ -1,0 +1,38 @@
+---
+description: Spec-driven development is required for all Happy365 feature work
+alwaysApply: true
+---
+
+# Spec-driven development
+
+No feature implementation starts without a written spec at `specs/<feature-slug>/spec.md`.
+
+## Required flow
+
+1. Write or update the spec from `specs/_template.md` before coding.
+2. Creative PM owns the spec. Psychologist reviews wellbeing copy and task content. Frontend and backend agree API contracts in the spec.
+3. Implement only what the spec includes. If the work needs to change, update the spec first.
+4. Add scenario e2e tests in `e2e/<feature-slug>.spec.ts` that cover the spec's acceptance criteria against the running app.
+5. QA verifies against the spec's acceptance criteria.
+6. A feature is done only when implementation, automated tests, and the spec match.
+
+## When a spec is required
+
+- New features
+- Behavior changes
+- API contract changes
+- Copy or task-content changes that affect users
+
+## When a spec is not required
+
+- Bug fixes that restore current shipped behavior
+- Refactors with no user-visible or contract change
+- Docs-only changes
+
+Existing features are documented under `specs/`. New work on those features still needs the matching spec updated first.
+
+## Spec location
+
+`specs/<feature-slug>/spec.md` using `specs/_template.md`. See `specs/README.md`.
+
+Follow `AGENTS.md` for product, safety, and collaboration norms.

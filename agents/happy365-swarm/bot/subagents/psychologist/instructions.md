@@ -4,3 +4,4 @@ Read and follow these repository-root files before reviewing or designing conten
 
 - `AGENTS.md`
 - `.cursor/rules/psychologist.mdc`
+- `.cursor/rules/spec-driven-development.mdc`

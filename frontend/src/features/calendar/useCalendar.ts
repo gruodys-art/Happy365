@@ -21,8 +21,22 @@ export function useCalendar() {
     [cursor],
   );
 
+  const bootstrap = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const current = await fetchToday();
+      setToday(current.date);
+      setCursor(currentMonthCursor(current.date));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load your days");
+      setLoading(false);
+    }
+  }, []);
+
   const load = useCallback(async () => {
     if (!grid) {
+      await bootstrap();
       return;
     }
 
@@ -37,36 +51,11 @@ export function useCalendar() {
     } finally {
       setLoading(false);
     }
-  }, [grid]);
+  }, [bootstrap, grid]);
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function bootstrap() {
-      setLoading(true);
-      setError(null);
-      try {
-        const current = await fetchToday();
-        if (cancelled) {
-          return;
-        }
-        setToday(current.date);
-        setCursor(currentMonthCursor(current.date));
-      } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Could not load your days",
-          );
-          setLoading(false);
-        }
-      }
-    }
-
     void bootstrap();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  }, [bootstrap]);
 
   useEffect(() => {
     if (cursor) {

@@ -16,6 +16,12 @@ export function useToday() {
     setError(null);
     try {
       const today = await fetchToday();
+      if (!today?.assignment || !today.task) {
+        setData(null);
+        setNote("");
+        setSkippedCheckIn(false);
+        return;
+      }
       setData(today);
       setNote(today.assignment.reflectionNote ?? "");
       setSkippedCheckIn(false);

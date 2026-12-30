@@ -35,6 +35,10 @@ npm start
 
 From the repo root you can also run `npm run dev:backend` / `npm run dev:frontend`.
 
+Install root test dependencies with `npm install` and `npx playwright install chromium`, then run spec scenario tests with `npm test`. They live in [`e2e/`](./e2e) and drive the running app.
+
 ## Personas
 
 Specialists for building Happy365 live in `.cursor/agents/`. Canonical product and engineering instructions are in [AGENTS.md](./AGENTS.md) and [`.cursor/rules/`](./.cursor/rules/).
+
+Feature work is spec-driven. Existing features are documented in [`specs/`](./specs/README.md). Write `specs/<feature-slug>/spec.md` from [`specs/_template.md`](./specs/_template.md) before implementation.

@@ -13,4 +13,6 @@ alwaysApply: false
 - Use `src/theme/colors.ts` instead of new hardcoded hex values.
 - Calm, accessible UI; no urgency dark patterns or shameful empty states.
 - Follow `AGENTS.md` and `.cursor/rules/clean-architecture.mdc`.
+- Implement only from an approved spec at `specs/<feature-slug>/spec.md`. If the UI needs to change, update the spec first.
+- Add or update scenario e2e tests in `e2e/<feature-slug>.spec.ts` for the spec's acceptance criteria.
 - Before handing back UI updates, follow `.cursor/rules/responsive-verification.mdc`.

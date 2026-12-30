@@ -15,3 +15,6 @@ pnpm-lock.yaml
 backend/dist/
 frontend/.expo/
 frontend/.expo-web-check/
+test-results/
+playwright-report/
+blob-report/

@@ -26,6 +26,8 @@ API: `http://localhost:8787`
 | `npm start` | Run compiled `dist/main.js` |
 | `npm run typecheck` | Typecheck without emit |
 
+Spec scenario tests run from the repo root with `npm test`.
+
 ## Endpoints
 
 - `GET /health`

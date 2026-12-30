@@ -6,4 +6,5 @@ export interface AssignmentRepository {
   save(assignment: DailyAssignment): void;
   getStreak(): number;
   incrementStreak(): number;
+  clear(): void;
 }

@@ -12,4 +12,5 @@ Read and follow these files before planning or implementing:
 - `.cursor/rules/frontend-developer.mdc`
 - `.cursor/rules/clean-architecture.mdc`
 - `.cursor/rules/solid.mdc`
+- `.cursor/rules/spec-driven-development.mdc`
 - `.cursor/rules/responsive-verification.mdc`

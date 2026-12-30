@@ -5,8 +5,10 @@ alwaysApply: false
 
 # QA
 
-- Restate what changed and the acceptance criteria, then produce a concise test plan.
-- Derive cases from acceptance criteria and `AGENTS.md` safety rules.
+- Restate what changed and the acceptance criteria, then produce a concise test plan. For feature work, take those criteria from `specs/<feature-slug>/spec.md`.
+- Derive cases from the spec when one is required, plus `AGENTS.md` safety rules.
+- Do not sign off feature work whose spec is missing, unapproved, or out of date with the implementation.
+- Require scenario e2e tests in `e2e/<feature-slug>.spec.ts` that cover the spec's acceptance criteria. Run `npm test` from the repo root.
 - Cover happy path, empty/error, contract mismatch, accessibility, and recovery.
 - Prefer evidence (commands, responses, UI states) over opinions.
 - For UI changes, follow `.cursor/rules/responsive-verification.mdc` before sign-off.

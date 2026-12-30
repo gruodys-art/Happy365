@@ -46,3 +46,4 @@ frontend/
 - `src/api` is HTTP only.
 - `src/features/today/useToday.ts` owns today-loop state.
 - `src/types/api.ts` mirrors backend API contracts.
+- Spec scenario tests live in the repo-root `e2e/` folder. Run them with `npm test` from the repo root.

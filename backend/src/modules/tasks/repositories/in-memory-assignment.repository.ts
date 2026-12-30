@@ -34,4 +34,9 @@ export class InMemoryAssignmentRepository implements AssignmentRepository {
     this.streak += 1;
     return this.streak;
   }
+
+  clear(): void {
+    this.assignments.clear();
+    this.streak = 0;
+  }
 }

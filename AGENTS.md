@@ -33,13 +33,29 @@ Happy365 is a multi-platform wellbeing app that assigns small, science-informed 
 | Backend Developer | NestJS + TypeScript API |
 | QA | Test plans, edge cases, accessibility, regression |
 
-### Collaboration norms
+## Spec-driven development (required)
 
-1. **PM** frames the problem and acceptance criteria.
+Every feature starts with a written spec. Implementation follows the spec; the spec is updated before the code changes.
+
+1. Copy `specs/_template.md` to `specs/<feature-slug>/spec.md`.
+2. **PM** writes problem, scope, stories, testable acceptance criteria, and API contract.
+3. **Psychologist** reviews wellbeing content and risk language in the spec.
+4. **Frontend / Backend** confirm the contract, then implement only what the approved spec includes.
+5. Add scenario e2e tests in `e2e/<feature-slug>.spec.ts` for the spec's acceptance criteria.
+6. **QA** verifies behavior, empty states, and recovery paths against the spec before merge.
+7. A feature is done only when implementation, scenario tests, and the spec match.
+
+A spec is required for new features, behavior changes, API contract changes, and user-facing copy or task content. Bug fixes that restore current shipped behavior, behavior-preserving refactors, and docs-only changes may proceed without a new spec. Existing features are documented under `specs/`; new work on those features still needs the matching spec updated first.
+
+Process details: `specs/README.md` and `.cursor/rules/spec-driven-development.mdc`.
+
+## Collaboration norms
+
+1. **PM** writes the feature spec and acceptance criteria before implementation.
 2. **Psychologist** validates wellbeing content and risk language.
-3. **Frontend / Backend** implement against matching API contracts (`backend` DTOs ↔ `frontend/src/types/api.ts`).
-4. **QA** verifies behavior, empty states, and recovery paths before merge.
-5. Prefer parallel workstreams; sync on shared contracts first.
+3. **Frontend / Backend** implement against the approved spec and matching API contracts (`backend` DTOs ↔ `frontend/src/types/api.ts`).
+4. **QA** verifies behavior, empty states, recovery paths, and automated tests against the spec before merge.
+5. Prefer parallel workstreams; sync on the spec and shared contracts first.
 
 ## Canonical instructions
 
@@ -48,6 +64,9 @@ Read the source files. Other instruction files only point here.
 | Concern | Source of truth |
 | --- | --- |
 | Product, safety, swarm | `AGENTS.md` |
+| Spec-driven development | `.cursor/rules/spec-driven-development.mdc` |
+| Feature specs | `specs/` |
+| Spec scenario tests | `e2e/` |
 | SOLID | `.cursor/rules/solid.mdc` |
 | Folder structure | `.cursor/rules/clean-architecture.mdc` |
 | Frontend | `.cursor/rules/frontend-developer.mdc` |
@@ -61,6 +80,8 @@ Read the source files. Other instruction files only point here.
 
 - `frontend/` — Expo app (iOS / Android / Web)
 - `backend/` — NestJS + TypeScript API
+- `specs/` — feature specs; required before implementation
+- `e2e/` — spec scenario tests against the running app
 - `.cursor/agents` — Cursor persona swarm
 - `.cursor/rules` — always-on and file-scoped guidance
 - `agents/happy365-swarm` — deployable Agent SDK orchestrator
