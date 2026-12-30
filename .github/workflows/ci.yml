@@ -61,6 +61,7 @@ jobs:
     timeout-minutes: 40
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment: PD
     permissions:
       contents: read
       id-token: write
@@ -92,6 +93,8 @@ jobs:
 
       - name: Apply Terraform
         working-directory: infra
+        env:
+          TF_VAR_google_client_id: ${{ vars.GOOGLE_CLIENT_ID }}
         run: |
           terraform init -input=false
           terraform apply -input=false -auto-approve
