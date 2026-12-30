@@ -9,6 +9,8 @@ resource "google_sql_database_instance" "api" {
   region           = var.region
 
   settings {
+    # POSTGRES_16 defaults to ENTERPRISE_PLUS, which rejects shared-core tiers.
+    edition           = "ENTERPRISE"
     tier              = "db-f1-micro"
     availability_type = "ZONAL"
     disk_size         = 10

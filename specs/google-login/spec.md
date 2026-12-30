@@ -277,7 +277,7 @@ Persistence:
   - SQLite file path for local/dev/e2e when `DATABASE_URL` is unset
   - `HAPPY365_E2E=1` — enables e2e reset/seed and the test Google token
   - `EXPO_PUBLIC_HAPPY365_E2E=1` — frontend test mode for Continue with Google
-- Production: persist API data in Cloud SQL Postgres. Cloud Run memory is not a store.
+- Production: persist API data in Cloud SQL Postgres. Cloud Run memory is not a store. The instance uses PostgreSQL 16 with edition `ENTERPRISE` so the small shared-core tier is valid.
 - Landing may add the optional Google control without changing the shipped welcome copy, primary “Begin today’s practice” action, or disclaimer.
 - Today may add the optional Google control and account hint without changing completion, reflection, check-in, or streak display rules.
 - Calendar may show the same quiet account controls in the header area.
