@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { compareIsoDates } from "../domain/iso-date";
 import { DailyAssignment } from "../domain/task.types";
 import { AssignmentRepository } from "./assignment.repository";
 
@@ -9,6 +10,16 @@ export class InMemoryAssignmentRepository implements AssignmentRepository {
 
   findByDate(date: string): DailyAssignment | undefined {
     return this.assignments.get(date);
+  }
+
+  findInRange(from: string, to: string): DailyAssignment[] {
+    return [...this.assignments.values()]
+      .filter(
+        (assignment) =>
+          compareIsoDates(assignment.date, from) >= 0 &&
+          compareIsoDates(assignment.date, to) <= 0,
+      )
+      .sort((left, right) => compareIsoDates(left.date, right.date));
   }
 
   save(assignment: DailyAssignment): void {

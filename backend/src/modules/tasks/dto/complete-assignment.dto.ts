@@ -15,7 +15,7 @@ export class CompleteAssignmentDto {
   @ApiPropertyOptional({
     minimum: 1,
     maximum: 5,
-    description: "Optional mood score from 1 to 5",
+    description: "Optional check-in from 1 (sad) to 5 (happy)",
     example: 4,
   })
   @IsOptional()

@@ -21,5 +21,6 @@ import { TasksService } from "./services/tasks.service";
       useClass: InMemoryAssignmentRepository,
     },
   ],
+  exports: [TasksService, TASK_CATALOG_REPOSITORY, ASSIGNMENT_REPOSITORY],
 })
 export class TasksModule {}

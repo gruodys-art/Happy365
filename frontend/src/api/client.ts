@@ -14,8 +14,28 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(text || `Request failed (${response.status})`);
+    throw new Error(readErrorMessage(text, response.status));
   }
 
   return (await response.json()) as T;
+}
+
+function readErrorMessage(text: string, status: number): string {
+  if (!text) {
+    return `Request failed (${status})`;
+  }
+
+  try {
+    const parsed = JSON.parse(text) as { message?: string | string[] };
+    if (Array.isArray(parsed.message)) {
+      return parsed.message.join(" ");
+    }
+    if (typeof parsed.message === "string" && parsed.message.trim()) {
+      return parsed.message;
+    }
+  } catch {
+    return text;
+  }
+
+  return text;
 }

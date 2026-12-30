@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "expo-router";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -11,6 +12,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { MoodCheckIn } from "../src/features/check-in/MoodCheckIn";
+import { SupportNote } from "../src/features/check-in/SupportNote";
 import { useToday } from "../src/features/today/useToday";
 import { colors } from "../src/theme/colors";
 
@@ -20,10 +23,14 @@ export default function TodayScreen() {
     error,
     loading,
     completing,
+    savingMood,
+    skippedCheckIn,
     note,
     setNote,
     load,
     onComplete,
+    onSelectMood,
+    onSkipCheckIn,
   } = useToday();
 
   if (loading) {
@@ -42,7 +49,11 @@ export default function TodayScreen() {
       <ScreenShell>
         <View style={styles.centered}>
           <Text style={styles.error}>{error}</Text>
-          <Pressable style={styles.button} onPress={() => void load()}>
+          <Pressable
+            style={styles.button}
+            onPress={() => void load()}
+            accessibilityRole="button"
+          >
             <Text style={styles.buttonText}>Try again</Text>
           </Pressable>
         </View>
@@ -82,6 +93,20 @@ export default function TodayScreen() {
             {data.streak}
           </Text>
 
+          <Link href="/calendar" asChild>
+            <Pressable accessibilityRole="link" style={styles.calendarLink}>
+              <Text style={styles.calendarLinkText}>Your days</Text>
+            </Pressable>
+          </Link>
+
+          <MoodCheckIn
+            value={data.assignment.mood}
+            saving={savingMood}
+            skipped={skippedCheckIn}
+            onSelect={(mood) => void onSelectMood(mood)}
+            onSkip={onSkipCheckIn}
+          />
+
           <Text style={styles.label}>Optional reflection</Text>
           <TextInput
             style={styles.input}
@@ -99,11 +124,14 @@ export default function TodayScreen() {
             style={[styles.button, (done || completing) && styles.buttonDisabled]}
             disabled={done || completing}
             onPress={() => void onComplete()}
+            accessibilityRole="button"
           >
             <Text style={styles.buttonText}>
               {done ? "Completed for today" : completing ? "Saving…" : "Mark complete"}
             </Text>
           </Pressable>
+
+          <SupportNote />
         </ScrollView>
       </KeyboardAvoidingView>
     </ScreenShell>
@@ -171,6 +199,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.muted,
     textTransform: "capitalize",
+  },
+  calendarLink: {
+    alignSelf: "flex-start",
+    paddingVertical: 4,
+  },
+  calendarLinkText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: colors.brand,
   },
   label: {
     marginTop: 16,

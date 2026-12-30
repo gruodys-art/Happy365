@@ -49,7 +49,7 @@ export class DailyAssignmentDto {
   @ApiPropertyOptional({
     minimum: 1,
     maximum: 5,
-    description: "Optional mood score from 1 (low) to 5 (high)",
+    description: "Optional check-in from 1 (sad) to 5 (happy)",
   })
   mood?: number;
 }
@@ -79,4 +79,29 @@ export class CompleteAssignmentResponseDto {
 
   @ApiProperty({ example: 1, minimum: 0 })
   streak!: number;
+}
+
+export class SaveMoodResponseDto {
+  @ApiProperty({ example: "2026-12-04", format: "date" })
+  date!: string;
+
+  @ApiProperty({ type: DailyAssignmentDto })
+  assignment!: DailyAssignmentDto;
+
+  @ApiProperty({ example: 0, minimum: 0 })
+  streak!: number;
+}
+
+export class DayDetailResponseDto {
+  @ApiProperty({ example: "2026-12-04", format: "date" })
+  date!: string;
+
+  @ApiProperty({ enum: ["past", "today", "future"] })
+  timing!: "past" | "today" | "future";
+
+  @ApiProperty({ type: HappinessTaskDto })
+  task!: HappinessTaskDto;
+
+  @ApiPropertyOptional({ type: DailyAssignmentDto, nullable: true })
+  assignment!: DailyAssignmentDto | null;
 }

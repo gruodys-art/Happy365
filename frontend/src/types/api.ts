@@ -10,6 +10,10 @@ export type TaskCategory =
 
 export type TaskDifficulty = "easy" | "medium";
 
+export type MoodScore = 1 | 2 | 3 | 4 | 5;
+
+export type DayTiming = "past" | "today" | "future";
+
 export interface HappinessTask {
   id: string;
   title: string;
@@ -28,7 +32,7 @@ export interface DailyAssignment {
   status: AssignmentStatus;
   completedAt?: string;
   reflectionNote?: string;
-  mood?: number;
+  mood?: MoodScore;
 }
 
 export interface TodayResponse {
@@ -40,10 +44,49 @@ export interface TodayResponse {
 
 export interface CompleteAssignmentRequest {
   reflectionNote?: string;
-  mood?: number;
+  mood?: MoodScore;
 }
 
 export interface CompleteAssignmentResponse {
   assignment: DailyAssignment;
   streak: number;
+}
+
+export interface SaveMoodRequest {
+  mood: MoodScore;
+}
+
+export interface SaveMoodResponse {
+  date: string;
+  assignment: DailyAssignment;
+  streak: number;
+}
+
+export interface CalendarTaskSummary {
+  id: string;
+  title: string;
+  category: TaskCategory;
+}
+
+export interface CalendarDay {
+  date: string;
+  timing: DayTiming;
+  task: CalendarTaskSummary;
+  status: AssignmentStatus | null;
+  mood?: MoodScore;
+  completedAt?: string;
+}
+
+export interface CalendarResponse {
+  today: string;
+  from: string;
+  to: string;
+  days: CalendarDay[];
+}
+
+export interface DayDetailResponse {
+  date: string;
+  timing: DayTiming;
+  task: HappinessTask;
+  assignment: DailyAssignment | null;
 }

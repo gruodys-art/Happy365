@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { completeToday, fetchToday } from "../../api/tasks.api";
-import type { TodayResponse } from "../../types/api";
+import { completeToday, fetchToday, saveTodayMood } from "../../api/tasks.api";
+import type { MoodScore, TodayResponse } from "../../types/api";
 
 export function useToday() {
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(false);
+  const [savingMood, setSavingMood] = useState(false);
+  const [skippedCheckIn, setSkippedCheckIn] = useState(false);
   const [note, setNote] = useState("");
 
   const load = useCallback(async () => {
@@ -16,6 +18,7 @@ export function useToday() {
       const today = await fetchToday();
       setData(today);
       setNote(today.assignment.reflectionNote ?? "");
+      setSkippedCheckIn(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load today’s task");
     } finally {
@@ -33,6 +36,7 @@ export function useToday() {
     try {
       const result = await completeToday({
         reflectionNote: note.trim() || undefined,
+        mood: data?.assignment.mood,
       });
       setData((prev) =>
         prev
@@ -50,14 +54,44 @@ export function useToday() {
     }
   }
 
+  async function onSelectMood(mood: MoodScore) {
+    setSavingMood(true);
+    setError(null);
+    try {
+      const result = await saveTodayMood({ mood });
+      setSkippedCheckIn(false);
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              assignment: result.assignment,
+              streak: result.streak,
+            }
+          : prev,
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save today’s check-in");
+    } finally {
+      setSavingMood(false);
+    }
+  }
+
+  function onSkipCheckIn() {
+    setSkippedCheckIn(true);
+  }
+
   return {
     data,
     error,
     loading,
     completing,
+    savingMood,
+    skippedCheckIn,
     note,
     setNote,
     load,
     onComplete,
+    onSelectMood,
+    onSkipCheckIn,
   };
 }

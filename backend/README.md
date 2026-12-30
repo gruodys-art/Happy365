@@ -32,6 +32,9 @@ API: `http://localhost:8787`
 - `GET /tasks`
 - `GET /today`
 - `POST /today/complete` — `{ reflectionNote?, mood? }`
+- `PUT /today/mood` — `{ mood: 1-5 }` optional daily check-in; does not complete the task
+- `GET /calendar?from=YYYY-MM-DD&to=YYYY-MM-DD` — history, today’s status, and future task previews
+- `GET /days/:date` — one day’s task, practice, and check-in
 - `GET /docs` — Swagger UI
 - `GET /openapi.json` — OpenAPI 3 spec
 
@@ -55,6 +58,12 @@ src/
       services/
       domain/
       repositories/
+      dto/
+    calendar/
+      calendar.module.ts
+      controllers/
+      services/
+      domain/
       dto/
 ```
 

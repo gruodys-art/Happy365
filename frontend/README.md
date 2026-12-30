@@ -22,13 +22,20 @@ frontend/
     _layout.tsx          # navigation chrome only
     index.tsx            # landing screen
     today.tsx            # Today screen: compose useToday + UI
+    calendar.tsx         # month view of practice and check-ins
+    days/[date].tsx      # one past or future day
   src/
     api/
       client.ts          # API_URL + request helper
-      tasks.api.ts       # fetchToday, completeToday
+      tasks.api.ts       # fetchToday, completeToday, saveTodayMood, fetchDay
+      calendar.api.ts    # fetchCalendar
     features/
       today/
         useToday.ts      # today-loop state and handlers
+      check-in/
+        MoodCheckIn.tsx  # optional 5-choice daily check-in
+      calendar/
+        useCalendar.ts   # month history and upcoming tasks
     types/
       api.ts             # API contract types
     theme/

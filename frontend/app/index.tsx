@@ -54,6 +54,12 @@ export default function LandingScreen() {
           </Pressable>
         </Link>
 
+        <Link href="/calendar" asChild>
+          <Pressable style={styles.secondaryButton} accessibilityRole="link">
+            <Text style={styles.secondaryButtonText}>Your days</Text>
+          </Pressable>
+        </Link>
+
         <Text style={styles.note}>
           A wellness companion for daily habits. Not therapy or medical care.
         </Text>
@@ -134,6 +140,18 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: colors.white,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  secondaryButton: {
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: colors.brand,
+  },
+  secondaryButtonText: {
+    color: colors.brand,
     fontSize: 16,
     fontWeight: "600",
   },

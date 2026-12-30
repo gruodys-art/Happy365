@@ -23,6 +23,7 @@ async function bootstrap() {
     .setVersion("0.0.1")
     .addTag("Health", "Service health checks")
     .addTag("Tasks", "Task catalog and daily assignments")
+    .addTag("Calendar", "Practice history, check-ins, and upcoming tasks")
     .addServer("http://localhost:8787", "Local development")
     .build();
 
