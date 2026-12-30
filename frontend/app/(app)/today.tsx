@@ -12,11 +12,10 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { AccountControls } from "../src/features/auth/AccountControls";
-import { MoodCheckIn } from "../src/features/check-in/MoodCheckIn";
-import { SupportNote } from "../src/features/check-in/SupportNote";
-import { useToday } from "../src/features/today/useToday";
-import { colors } from "../src/theme/colors";
+import { MoodCheckIn } from "../../src/features/check-in/MoodCheckIn";
+import { SupportNote } from "../../src/features/check-in/SupportNote";
+import { useToday } from "../../src/features/today/useToday";
+import { colors } from "../../src/theme/colors";
 
 export default function TodayScreen() {
   const {
@@ -78,7 +77,8 @@ export default function TodayScreen() {
     <ScreenShell>
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
       >
         <ScrollView
           style={styles.flex}
@@ -86,7 +86,6 @@ export default function TodayScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <Text style={styles.brand}>Happy365</Text>
-          <AccountControls />
           <Text style={styles.kicker}>{data.date}</Text>
           <Text style={styles.title}>{data.task.title}</Text>
           <Text style={styles.body}>{data.task.description}</Text>
@@ -163,7 +162,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 24,
     paddingTop: 28,
-    paddingBottom: 40,
+    paddingBottom: 56,
     gap: 12,
   },
   centered: {

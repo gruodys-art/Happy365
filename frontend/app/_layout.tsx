@@ -19,9 +19,7 @@ export default function RootLayout() {
           name="index"
           options={{ headerShown: false, title: "Happy365" }}
         />
-        <Stack.Screen name="today" options={{ title: "Today" }} />
-        <Stack.Screen name="calendar" options={{ title: "Your days" }} />
-        <Stack.Screen name="days/[date]" options={{ title: "Day" }} />
+        <Stack.Screen name="(app)" options={{ headerShown: false }} />
       </Stack>
     </AuthProvider>
   );

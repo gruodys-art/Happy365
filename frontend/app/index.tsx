@@ -1,7 +1,6 @@
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { AccountControls } from "../src/features/auth/AccountControls";
 import { colors } from "../src/theme/colors";
 
 const STEPS = [
@@ -61,7 +60,19 @@ export default function LandingScreen() {
           </Pressable>
         </Link>
 
-        <AccountControls />
+        <Link href="/profile" asChild>
+          <Pressable
+            style={styles.profileLink}
+            accessibilityRole="link"
+            accessibilityLabel="Profile"
+          >
+            <Text style={styles.profileLinkText}>Profile</Text>
+          </Pressable>
+        </Link>
+
+        <Text style={styles.guestNote}>
+          You can begin without signing in. Your days stay on this browser.
+        </Text>
 
         <Text style={styles.note}>
           A wellness companion for daily habits. Not therapy or medical care.
@@ -157,6 +168,21 @@ const styles = StyleSheet.create({
     color: colors.brand,
     fontSize: 16,
     fontWeight: "600",
+  },
+  profileLink: {
+    alignSelf: "center",
+    paddingVertical: 8,
+  },
+  profileLinkText: {
+    color: colors.muted,
+    fontSize: 15,
+    fontWeight: "500",
+  },
+  guestNote: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: colors.body,
+    textAlign: "center",
   },
   note: {
     marginTop: 4,

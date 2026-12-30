@@ -36,7 +36,7 @@ A spec is not required for bug fixes that restore current shipped behavior, refa
 
 | Spec | Feature |
 | --- | --- |
-| [`landing/spec.md`](./landing/spec.md) | Welcome screen and entry into Today or Your days |
+| [`landing/spec.md`](./landing/spec.md) | Welcome screen and entry into Today, Your days, or Profile |
 | [`task-catalog/spec.md`](./task-catalog/spec.md) | Six daily practices and `GET /tasks` |
 | [`today-practice/spec.md`](./today-practice/spec.md) | Today’s assignment, optional reflection, completion, streak |
 | [`mood-check-in/spec.md`](./mood-check-in/spec.md) | Optional 1–5 daily check-in |
@@ -44,5 +44,6 @@ A spec is not required for bug fixes that restore current shipped behavior, refa
 | [`day-detail/spec.md`](./day-detail/spec.md) | One past or future day |
 | [`api-health/spec.md`](./api-health/spec.md) | `GET /health` and API docs |
 | [`google-login/spec.md`](./google-login/spec.md) | Optional website Google sign-in, guest `browserId`, and SQL persistence |
+| [`calendar-and-profile/spec.md`](./calendar-and-profile/spec.md) | Persistent calendar in the app window and a Profile page for identity |
 
 Canonical process: `AGENTS.md` and `.cursor/rules/spec-driven-development.mdc`.

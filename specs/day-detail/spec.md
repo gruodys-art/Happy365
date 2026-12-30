@@ -4,6 +4,8 @@
 - **Status:** implemented
 - **Owner:** Creative PM
 
+This revision follows implemented [`calendar-and-profile`](../calendar-and-profile/spec.md).
+
 ## Problem and outcome
 
 From the calendar, a person should be able to open one past or future day and see the practice, and for past days any stored check-in or reflection, without being able to rewrite history.
@@ -20,6 +22,8 @@ From the calendar, a person should be able to open one past or future day and se
 - If the date is today, redirect to `/today`
 - Loading, error, and retry
 - Back link to `/calendar`
+- App shell that keeps the calendar reviewable while a day is open, as specified in [`calendar-and-profile`](../calendar-and-profile/spec.md)
+- Stack header keeps the title “Day” and includes the same “Profile” control as the other shell routes
 
 ### Out
 
@@ -35,6 +39,7 @@ Day data is scoped to the identified user. Identity rules are specified in [`goo
 - As a person looking back, I want to reopen a day, so that I can see the practice and anything I noted.
 - As a person opening a future day, I want a preview only, so that upcoming practices stay informational.
 - As a person who opens today through a day URL, I want to land on Today, so that I can still complete the current practice.
+- As a person reading one day, I want the calendar to stay available, so that I can open another day without a separate hunt.
 
 ## Acceptance criteria
 
@@ -49,6 +54,9 @@ Day data is scoped to the identified user. Identity rules are specified in [`goo
 - [x] Given `GET /days/:date` for today, when the API runs, then it returns today’s task and stored assignment or null; the screen redirects to `/today`.
 - [x] Given a stored assignment whose task still exists, when day detail resolves the task, then it uses the stored `taskId`; otherwise it falls back to the date picker.
 - [x] Given “Back to your days”, when tapped, then the app opens `/calendar`.
+- [x] Given a wide viewport of at least 1024×600, when day detail renders, then the month calendar stays visible beside the day.
+- [x] Given a compact viewport, when day detail renders, then the week dock stays visible and day content stays reachable by scrolling.
+- [x] Given day detail, when the shell header renders, then the title stays “Day” and “Profile” opens `/profile`.
 - [x] API request and response shapes match backend DTOs and `frontend/src/types/api.ts`.
 
 ## API contract
@@ -106,7 +114,10 @@ Errors:
 
 ## Implementation notes
 
-- Screen: `frontend/app/days/[date].tsx`
+- Screen: `frontend/app/(app)/days/[date].tsx`
 - State: `frontend/src/features/calendar/useDayDetail.ts`
 - API: `GET /days/:date`
 - Today redirect uses `router.replace("/today")`.
+- Day detail renders inside the app shell from [`calendar-and-profile`](../calendar-and-profile/spec.md). Keep “Back to your days” pointing at `/calendar`.
+- Include the shell header “Profile” control on `/days/:date`.
+- On compact day detail, the week dock shows the Monday–Sunday week that contains the open date.

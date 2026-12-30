@@ -21,11 +21,15 @@ test.describe("calendar spec", () => {
     const yesterday = shiftDate(today, -1);
 
     await page.goto("/calendar");
-    await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
     await expect(
-      page.getByText("Days will appear here as you go. Quiet days belong here too."),
+      page.getByText("Days will appear here as you go. Quiet days belong here too.").first(),
     ).toBeVisible();
-    await expect(page.getByText("Mon")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue with Google" }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Profile", exact: true })).toBeVisible();
+    await expect(page.getByText("Mon", { exact: true })).toBeVisible();
     await expect(page.getByText("Sun")).toBeVisible();
     await expect(page.getByText("Practice", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: new RegExp(`^${today}, today`) })).toBeVisible();
@@ -51,7 +55,7 @@ test.describe("calendar spec", () => {
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Your days" }).click();
-    await expect(page.getByText("Done", { exact: true })).toBeVisible();
+    await expect(page.getByText("Done", { exact: true }).first()).toBeVisible();
     await expect(
       page.getByRole("button", { name: new RegExp(`^${utcToday()}, today`) }),
     ).toBeVisible();
@@ -61,7 +65,7 @@ test.describe("calendar spec", () => {
     page,
   }) => {
     await page.goto("/calendar");
-    await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
     await page.getByRole("button", { name: "Next month" }).click();
     await expect(page.getByRole("button", { name: "Previous month" })).toBeVisible();
     await page.getByRole("link", { name: "Back to today’s practice" }).click();
@@ -80,7 +84,20 @@ test.describe("calendar spec", () => {
     await expect(page.getByText("Could not load your days")).toBeVisible();
     await page.unroute("http://localhost:8787/today");
     await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
+  });
+
+  test("compact calendar shows the full month without the week dock", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto("/calendar");
     await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(
+      page.getByText("Days will appear here as you go. Quiet days belong here too."),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveCount(0);
+    await expect(page.getByText("Mon", { exact: true })).toBeVisible();
   });
 
   test("future previews do not create assignments, and invalid ranges are rejected", async ({

@@ -4,6 +4,8 @@
 - **Status:** implemented
 - **Owner:** Creative PM
 
+This revision follows implemented [`calendar-and-profile`](../calendar-and-profile/spec.md). Identity API, guest mode, merge, and persistence stay as shipped. The identity UI lives on `/profile`.
+
 ## Problem and outcome
 
 Happy365 currently treats every visitor as the same person: one shared in-memory assignment map and one streak. Cloud Run also loses that memory when the API process restarts. A person using the website needs their own days to stay theirs, survive a restart, and optionally follow them to another device.
@@ -33,8 +35,9 @@ After this ships, the website keeps working without an account. Each browser get
 - Data survives API process restart.
 - Two `browserId`s must not see each other’s data.
 - A Google user and a different guest must not see each other’s data.
-- Landing and Today offer optional “Continue with Google” without blocking the core loop. Calendar header area may show the same quiet account controls if needed.
-- Signed-in state shows a quiet account hint and Sign out.
+- Profile at `/profile` offers optional “Continue with Google” without blocking the core loop. Landing, Today, and calendar do not show inline account controls. A quiet “Profile” control is available on landing and in the shell Stack header. Landing shows “You can begin without signing in. Your days stay on this browser.” See [`calendar-and-profile`](../calendar-and-profile/spec.md).
+- A failed `GET /auth/me` on Profile shows “Your profile could not be opened just now.” and “Try again”. It does not fall back to a silent guest view.
+- Signed-in state on Profile shows a quiet account hint and Sign out.
 - If the Google client ID is missing, guest mode still works and Google sign-in shows a calm unavailable message.
 - Existing today, calendar, day, mood, and complete endpoints keep their response shapes, now scoped to the identified user.
 - Test-only Google token when `HAPPY365_E2E=1`, so Playwright can sign in without real Google.
@@ -70,31 +73,34 @@ After this ships, the website keeps working without an account. Each browser get
 - [x] Given a guest completes a practice, when the API process restarts and the same `browserId` loads today or calendar, then the assignment, mood, reflection, and streak are still present.
 - [x] Given `DATABASE_URL` is unset, when the API starts in local, dev, or e2e, then it persists to a SQLite file.
 - [ ] Given `DATABASE_URL` is set, when the API starts in production, then it persists to PostgreSQL.
-- [x] Given the landing screen or Today, when a guest is using the site, then the core loop remains available and “Continue with Google” is optional.
-- [x] Given guest mode, when landing or Today renders, then the copy includes “You can keep going on this browser, or sign in with Google to use the same days on another device.” and the guest hint “Saved on this browser”.
-- [x] Given a guest taps “Continue with Google” and Google sign-in succeeds, when the client stores the session, then later user-data calls send `Authorization: Bearer <sessionToken>` and the UI shows a quiet signed-in hint and “Sign out”.
+- [x] Given the landing screen or Today, when a guest is using the site, then the core loop remains available and sign-in stays optional.
+- [x] Given guest mode, when Profile renders, then the copy includes “You can keep going on this browser, or sign in with Google to use the same days on another device.” and the guest hint “Saved on this browser”.
+- [x] Given landing, when it renders, then it shows “You can begin without signing in. Your days stay on this browser.” and does not show inline “Continue with Google”, “Saved on this browser”, the Google helper sentence, or “Sign out”.
+- [x] Given Today or `/calendar`, when those screens render, then inline “Continue with Google”, the Google helper sentence, and “Sign out” are absent.
+- [x] Given `/profile` and `GET /auth/me` fails, when the page renders, then it shows “Your profile could not be opened just now.” and “Try again”, and it does not treat the failure as a guest session.
+- [x] Given a guest opens Profile, taps “Continue with Google”, and Google sign-in succeeds, when the client stores the session, then later user-data calls send `Authorization: Bearer <sessionToken>` and Profile shows a quiet signed-in hint and “Sign out”.
 - [x] Given a valid session and a `browserId` on the same request, when a user-data endpoint runs, then the API uses the Google session identity.
 - [x] Given a guest `browserId` with assignments, when that browser signs in with Google for the first time, then assignments for dates the Google user does not already have are copied to the Google user, and the browser copy remains.
 - [x] Given the Google user already has a record for a date, when merge runs, then the Google user’s record for that date is kept.
 - [x] Given merge copies completed days, when the Google user loads today, then `streak` equals the count of that user’s completed assignments.
 - [x] Given the same browser signs in with Google again and sends `browserId`, when merge runs, then only dates the Google user does not already have are copied, and existing Google days stay unchanged.
-- [x] Given a signed-in person taps “Sign out”, when logout succeeds, then the session is cleared, the UI returns to guest mode, and today/calendar show the days saved for this browser’s `browserId`.
-- [x] Given Google sign-in succeeds, when the screen renders, then it may show the quiet confirmation “Days from this browser were added where this Google account did not already have them. Days saved on this browser stay here if you sign out.”
-- [x] Given sign-out succeeds, when the screen renders, then it may show the quiet confirmation “You’re signed out. Days saved on this browser are still here.”
+- [x] Given a signed-in person taps “Sign out” on Profile, when logout succeeds, then the session is cleared, Profile returns to guest mode, and today/calendar show the days saved for this browser’s `browserId`.
+- [x] Given Google sign-in succeeds, when Profile renders, then it may show the quiet confirmation “Days from this browser were added where this Google account did not already have them. Days saved on this browser stay here if you sign out.”
+- [x] Given sign-out succeeds, when Profile renders, then it may show the quiet confirmation “You’re signed out. Days saved on this browser are still here.”
 - [x] Given a user-data endpoint, when identity is missing or invalid, then the API returns 401.
 - [x] Given `GET /health` or `GET /tasks`, when called with no identity, then the API still succeeds.
-- [x] Given the Google client ID is missing, when the website loads, then guest mode still works and Google sign-in shows a calm unavailable message that does not block practice.
-- [x] Given Google sign-in is in progress, when the button renders, then it is disabled and shows a quiet in-progress label such as “Signing in…”.
-- [x] Given Google sign-in fails, when the screen renders, then a calm error is shown and the person can keep going on this browser or try again.
-- [x] Given logout is in progress, when Sign out renders, then it is disabled until the request finishes.
-- [x] Given logout fails, when the screen renders, then a calm error is shown and the person can try again.
+- [x] Given the Google client ID is missing, when Profile loads, then guest mode still works and Google sign-in shows a calm unavailable message that does not block practice.
+- [x] Given Google sign-in is in progress, when the Profile button renders, then it is disabled and shows a quiet in-progress label such as “Signing in…”.
+- [x] Given Google sign-in fails, when Profile renders, then a calm error is shown and the person can keep going on this browser or try again.
+- [x] Given logout is in progress, when Sign out on Profile renders, then it is disabled until the request finishes.
+- [x] Given logout fails, when Profile renders, then a calm error is shown and the person can try again.
 - [x] Given identity or today/calendar load fails with 401 or another error, when the screen renders, then the existing error and retry path remain available.
 - [x] Given `GET /today`, `POST /today/complete`, `PUT /today/mood`, `GET /calendar`, or `GET /days/:date` succeeds, when the response returns, then the JSON shapes match the current shipped contracts.
 - [x] Given user-facing identity copy, when it is shown, then it does not pressure login, does not say data will be lost unless the person signs in, and does not shame staying a guest.
 - [x] Given `HAPPY365_E2E=1`, when Playwright posts the documented test Google token, then the API can create a Google session without calling real Google.
 - [x] Given `HAPPY365_E2E` is not `1`, when a test Google token is posted, then the API rejects it.
-- [x] Given frontend and API test mode are on, when a guest taps “Continue with Google”, then the client signs in with the documented test token and the UI shows “Signed in with Google” and “Sign out”, without calling real Google.
-- [x] Given `EXPO_PUBLIC_GOOGLE_CLIENT_ID` is missing and frontend test mode is off, when the website loads, then guest mode still works and Google sign-in shows “Google sign-in is unavailable right now. You can keep going on this browser.”
+- [x] Given frontend and API test mode are on, when a guest opens Profile and taps “Continue with Google”, then the client signs in with the documented test token and Profile shows “Signed in with Google” and “Sign out”, without calling real Google.
+- [x] Given `EXPO_PUBLIC_GOOGLE_CLIENT_ID` is missing and frontend test mode is off, when Profile loads, then guest mode still works and Google sign-in shows “Google sign-in is unavailable right now. You can keep going on this browser.”
 - [x] Loading, empty, and error states are defined where the UI changes.
 - [x] API request and response shapes match `backend` DTOs and `frontend/src/types/api.ts`.
 
@@ -251,6 +257,7 @@ Persistence:
 - Happy365 remains a wellness companion, not therapy or crisis care. Existing support notes stay.
 - Crisis, diagnosis, or treatment claims: none.
 - Psychologist review (2026-12-30): Identity copy is approved from a wellbeing perspective. Login stays optional. Guest mode is a complete way to use Happy365. Helper, hints, errors, and Sign out do not shame staying a guest or warn that data will vanish unless the person signs in. No diagnosis, treatment, crisis counseling, urgency, or locked-content language. Quiet merge and sign-out confirmations are included so a change in visible days does not feel like loss. Remaining risks: shared-browser privacy, session lifetime until Sign out, and no account deletion in v1.
+- Psychologist review (2026-12-30), with `calendar-and-profile`: approved with changes. Moved identity copy on Profile is approved. Landing keeps the one-liner “You can begin without signing in. Your days stay on this browser.” and does not restore the full identity block. See [`calendar-and-profile`](../calendar-and-profile/spec.md).
 
 ## Open questions
 
@@ -278,9 +285,12 @@ Persistence:
   - `HAPPY365_E2E=1` — enables e2e reset/seed and the test Google token
   - `EXPO_PUBLIC_HAPPY365_E2E=1` — frontend test mode for Continue with Google
 - Production: persist API data in Cloud SQL Postgres. Cloud Run memory is not a store. The instance uses PostgreSQL 16 with edition `ENTERPRISE` so the small shared-core tier is valid.
-- Landing may add the optional Google control without changing the shipped welcome copy, primary “Begin today’s practice” action, or disclaimer.
-- Today may add the optional Google control and account hint without changing completion, reflection, check-in, or streak display rules.
-- Calendar may show the same quiet account controls in the header area.
+- Landing keeps the shipped welcome copy, primary “Begin today’s practice” action, and disclaimer. It offers a quiet “Profile” control and the guest one-liner “You can begin without signing in. Your days stay on this browser.” It does not show inline Google controls.
+- Profile identity load uses `GET /auth/me`. A failed load shows the error and retry path, not a silent guest fallback.
+- No backend work is required for the Profile placement. Optional Swagger polish is out of scope.
+- Today keeps completion, reflection, check-in, and streak display rules. Identity actions live on Profile.
+- Calendar does not show inline account controls. Identity actions live on Profile.
+- Profile UI is specified in [`calendar-and-profile`](../calendar-and-profile/spec.md).
 - `GET /today` still creates today’s assignment if needed, now for the identified user only.
 - Completing an already completed day stays idempotent for that user.
 - E2E helpers must send identity. `POST /e2e/reset` must clear SQL test data. Seeded assignments must belong to the identity under test.

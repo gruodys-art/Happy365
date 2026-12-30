@@ -62,3 +62,23 @@ export function buildMonthGrid(cursor: MonthCursor): {
 export function dayNumber(date: string): string {
   return String(Number(date.slice(8, 10)));
 }
+
+export function addUtcDays(date: string, days: number): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days))
+    .toISOString()
+    .slice(0, 10);
+}
+
+export function mondaySundayWeek(date: string): {
+  from: string;
+  to: string;
+  dates: string[];
+} {
+  const [year, month, day] = date.split("-").map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  const mondayOffset = (utc.getUTCDay() + 6) % 7;
+  const from = addUtcDays(date, -mondayOffset);
+  const dates = Array.from({ length: 7 }, (_, index) => addUtcDays(from, index));
+  return { from, to: dates[6]!, dates };
+}

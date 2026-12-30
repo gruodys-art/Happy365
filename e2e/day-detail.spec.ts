@@ -23,6 +23,7 @@ test.describe("day-detail spec", () => {
 
     await expect(page.getByText("A quiet day").first()).toBeVisible();
     await expect(page.getByText("Nothing noted. That is okay.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Profile", exact: true })).toBeVisible();
     await expect(page.getByText("No feeling noted.")).toBeVisible();
     await expect(page.getByText("No practice noted.")).toBeVisible();
 

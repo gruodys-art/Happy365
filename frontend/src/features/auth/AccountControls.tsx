@@ -17,14 +17,23 @@ export function AccountControls() {
     signOut,
   } = useAuth();
 
-  const signedIn = me?.kind === "google";
+  if (!me) {
+    return null;
+  }
+
+  const signedIn = me.kind === "google";
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.helper}>{HELPER}</Text>
       {signedIn ? (
         <>
           <Text style={styles.hint}>Signed in with Google</Text>
+          {me.user.displayName ? (
+            <Text style={styles.identity}>{me.user.displayName}</Text>
+          ) : null}
+          {me.user.email ? (
+            <Text style={styles.identity}>{me.user.email}</Text>
+          ) : null}
           <Pressable
             style={[styles.secondaryButton, signingOut && styles.disabled]}
             disabled={signingOut}
@@ -39,6 +48,7 @@ export function AccountControls() {
       ) : (
         <>
           <Text style={styles.hint}>Saved on this browser</Text>
+          <Text style={styles.helper}>{HELPER}</Text>
           {googleAvailable ? (
             <Pressable
               style={[styles.secondaryButton, signingIn && styles.disabled]}
@@ -78,6 +88,10 @@ const styles = StyleSheet.create({
   hint: {
     fontSize: 13,
     color: colors.muted,
+  },
+  identity: {
+    fontSize: 16,
+    color: colors.title,
   },
   confirmation: {
     fontSize: 14,

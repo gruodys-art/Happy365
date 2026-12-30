@@ -41,6 +41,11 @@ test.describe("today-practice spec", () => {
         "Happy365 is a wellness companion, not therapy or crisis care. If you need more support, local emergency services or a trusted person can help.",
       ),
     ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Profile", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue with Google" }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
 
     expect(body.assignment.status).toBe("assigned");
     expect(body.assignment.date).toBe(utcToday());
@@ -79,10 +84,14 @@ test.describe("today-practice spec", () => {
     const loading = page.goto("/today");
     await expect(page.getByText("Loading today’s practice…")).toBeVisible();
     await loading;
-    await expect(page.getByText("Could not load today’s task")).toBeVisible();
+    await expect(page.getByText("Could not load today’s task").first()).toBeVisible();
 
     await page.unroute(apiPath("/today"));
-    await page.getByRole("button", { name: "Try again" }).click();
+    const retries = page.getByRole("button", { name: "Try again" });
+    const retryCount = await retries.count();
+    for (let index = 0; index < retryCount; index += 1) {
+      await retries.nth(0).click();
+    }
     await expect(page.getByText("Optional reflection")).toBeVisible();
   });
 

@@ -14,4 +14,5 @@ export const colors = {
   selected: "#E7F0EA",
   quiet: "#EFEAE2",
   future: "#F3EEE6",
+  overlay: "rgba(31, 58, 46, 0.35)",
 } as const;

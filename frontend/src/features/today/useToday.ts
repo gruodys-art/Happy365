@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { completeToday, fetchToday, saveTodayMood } from "../../api/tasks.api";
 import type { MoodScore, TodayResponse } from "../../types/api";
 import { useAuth } from "../auth/AuthProvider";
+import { useCalendar } from "../calendar/useCalendar";
 
 export function useToday() {
   const { identityKey } = useAuth();
+  const { refresh } = useCalendar();
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,6 +57,11 @@ export function useToday() {
             }
           : prev,
       );
+      try {
+        await refresh();
+      } catch {
+        // Calendar surfaces keep their own error and retry path.
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete task");
     } finally {
@@ -77,6 +84,11 @@ export function useToday() {
             }
           : prev,
       );
+      try {
+        await refresh();
+      } catch {
+        // Calendar surfaces keep their own error and retry path.
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save today’s check-in");
     } finally {

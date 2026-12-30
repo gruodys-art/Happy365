@@ -20,6 +20,14 @@ export function shiftDate(date: string, days: number): string {
     .slice(0, 10);
 }
 
+export function mondaySundayWeek(date: string): { from: string; to: string } {
+  const [year, month, day] = date.split("-").map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  const mondayOffset = (utc.getUTCDay() + 6) % 7;
+  const from = shiftDate(date, -mondayOffset);
+  return { from, to: shiftDate(from, 6) };
+}
+
 export function guestHeaders(
   browserId: string = E2E_BROWSER_ID,
 ): Record<string, string> {

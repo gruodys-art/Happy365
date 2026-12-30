@@ -31,15 +31,18 @@ test.describe("google-login spec", () => {
       page.getByRole("link", { name: "Begin today’s practice" }),
     ).toBeVisible();
     await expect(
-      page.getByText("Saved on this browser", { exact: true }),
+      page.getByText(
+        "You can begin without signing in. Your days stay on this browser.",
+      ),
     ).toBeVisible();
+    await expect(
+      page.getByText("Saved on this browser", { exact: true }),
+    ).toHaveCount(0);
     await page.getByRole("link", { name: "Begin today’s practice" }).click();
     await expect(page.getByText("Optional reflection")).toBeVisible();
     await expect(
-      page.getByText("Saved on this browser", { exact: true }).filter({
-        visible: true,
-      }),
-    ).toBeVisible();
+      page.getByText("Saved on this browser", { exact: true }),
+    ).toHaveCount(0);
   });
 
   test("two browser identities do not share practice or streak", async ({
@@ -94,6 +97,8 @@ test.describe("google-login spec", () => {
       page.getByRole("button", { name: "Completed for today" }),
     ).toBeVisible();
 
+    await page.getByRole("link", { name: "Profile", exact: true }).click();
+    await expect(page).toHaveURL(/\/profile$/);
     await page.getByRole("button", { name: "Continue with Google" }).click();
     await expect(page.getByText("Signed in with Google")).toBeVisible();
     await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
@@ -102,7 +107,11 @@ test.describe("google-login spec", () => {
         "Days from this browser were added where this Google account did not already have them. Days saved on this browser stay here if you sign out.",
       ),
     ).toBeVisible();
-    await expect(page.getByText(/streak 1/)).toBeVisible();
+    await page.getByRole("link", { name: "Back to today’s practice" }).click();
+    await expect(page).toHaveURL(/\/today$/);
+    await expect(
+      page.getByText(/streak 1/).filter({ visible: true }),
+    ).toBeVisible();
 
     const sessionToken = await page.evaluate(() =>
       window.localStorage.getItem("happy365.sessionToken"),
@@ -122,6 +131,7 @@ test.describe("google-login spec", () => {
     });
     expect((await otherGuest.json()).assignment.status).toBe("assigned");
 
+    await page.getByRole("link", { name: "Profile", exact: true }).click();
     await page.getByRole("button", { name: "Sign out" }).click();
     await expect(
       page.getByText("Saved on this browser", { exact: true }).filter({
@@ -129,10 +139,15 @@ test.describe("google-login spec", () => {
       }),
     ).toBeVisible();
     await expect(
-      page.getByText("You’re signed out. Days saved on this browser are still here."),
+      page
+        .getByText("You’re signed out. Days saved on this browser are still here.")
+        .filter({ visible: true }),
     ).toBeVisible();
+    await page.getByRole("link", { name: "Back to today’s practice" }).click();
     await expect(
-      page.getByRole("button", { name: "Completed for today" }),
+      page
+        .getByRole("button", { name: "Completed for today" })
+        .filter({ visible: true }),
     ).toBeVisible();
   });
 

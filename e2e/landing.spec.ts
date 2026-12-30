@@ -44,15 +44,23 @@ test.describe("landing spec", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        "You can keep going on this browser, or sign in with Google to use the same days on another device.",
+        "You can begin without signing in. Your days stay on this browser.",
       ),
     ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Profile", exact: true })).toBeVisible();
+    await expect(
+      page.getByText(
+        "You can keep going on this browser, or sign in with Google to use the same days on another device.",
+      ),
+    ).toHaveCount(0);
     await expect(
       page.getByText("Saved on this browser", { exact: true }),
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Continue with Google" }),
-    ).toBeVisible();
+    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveCount(0);
 
     await page.getByRole("link", { name: "Begin today’s practice" }).click();
     await expect(page).toHaveURL(/\/today$/);
@@ -65,6 +73,15 @@ test.describe("landing spec", () => {
     await page.goto("/");
     await page.getByRole("link", { name: "Your days" }).click();
     await expect(page).toHaveURL(/\/calendar$/);
-    await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
+  });
+
+  test("a visitor can open Profile from the welcome screen", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Profile", exact: true }).click();
+    await expect(page).toHaveURL(/\/profile$/);
+    await expect(page.getByRole("heading", { name: "Profile" }).first()).toBeVisible();
   });
 });

@@ -9,9 +9,9 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { moodOptionFor } from "../../src/features/check-in/moodOptions";
-import { useDayDetail } from "../../src/features/calendar/useDayDetail";
-import { colors } from "../../src/theme/colors";
+import { moodOptionFor } from "../../../src/features/check-in/moodOptions";
+import { useDayDetail } from "../../../src/features/calendar/useDayDetail";
+import { colors } from "../../../src/theme/colors";
 
 export default function DayDetailScreen() {
   const router = useRouter();
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     paddingHorizontal: 24,
     paddingTop: 28,
-    paddingBottom: 40,
+    paddingBottom: 56,
     gap: 12,
   },
   centered: {
