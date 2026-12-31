@@ -127,7 +127,7 @@ test.describe("calendar-and-profile spec", () => {
   }) => {
     await page.setViewportSize({ width: 447, height: 442 });
     await page.goto("/calendar");
-    await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveCount(0);
     const yesterday = shiftDate(utcToday(), -1);
     await page.getByRole("button", { name: `${yesterday}, a quiet day` }).click();

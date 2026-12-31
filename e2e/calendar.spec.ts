@@ -92,7 +92,7 @@ test.describe("calendar spec", () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/calendar");
-    await expect(page.getByRole("heading", { name: "Your days" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your days" }).first()).toBeVisible();
     await expect(
       page.getByText("Days will appear here as you go. Quiet days belong here too."),
     ).toBeVisible();
