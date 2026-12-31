@@ -142,13 +142,26 @@ test.describe("calendar-and-profile spec", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 568 });
-    await page.goto("/today");
-    await expect(page.getByText("Optional reflection")).toBeVisible();
-    await page.getByPlaceholder("How did that feel?").scrollIntoViewIfNeeded();
-    await expect(page.getByRole("button", { name: "Mark complete" })).toBeVisible();
-    await page.getByPlaceholder("How did that feel?").focus();
-    await expect(page.getByPlaceholder("How did that feel?")).toBeFocused();
-    await expect(page.getByRole("button", { name: "Mark complete" })).toBeVisible();
+    let releaseMe = () => {};
+    const meGate = new Promise<void>((resolve) => {
+      releaseMe = resolve;
+    });
+    await page.route("http://localhost:8787/auth/me", async (route) => {
+      await meGate;
+      await route.continue();
+    });
+    try {
+      await page.goto("/today");
+      await expect(page.getByText("Optional reflection")).toBeVisible();
+      releaseMe();
+      await page.getByPlaceholder("How did that feel?").scrollIntoViewIfNeeded();
+      await expect(page.getByRole("button", { name: "Mark complete" })).toBeVisible();
+      await page.getByPlaceholder("How did that feel?").focus();
+      await expect(page.getByPlaceholder("How did that feel?")).toBeFocused();
+      await expect(page.getByRole("button", { name: "Mark complete" })).toBeVisible();
+    } finally {
+      releaseMe();
+    }
   });
 
   test("short Today keeps reflection and complete reachable when the field is focused", async ({

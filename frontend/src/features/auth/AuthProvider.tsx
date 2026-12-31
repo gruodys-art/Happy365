@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<AuthMeResponse | null>(null);
   const [meLoading, setMeLoading] = useState(true);
   const [meError, setMeError] = useState<string | null>(null);
-  const [identityKey, setIdentityKey] = useState("guest");
+  const [identityKey, setIdentityKey] = useState(fallbackIdentityKey);
   const [signingIn, setSigningIn] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,11 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const current = await fetchMe();
       setMe(current);
-      setIdentityKey(
-        current.kind === "google"
-          ? `google:${current.user.id}`
-          : `guest:${current.browserId}`,
-      );
+      setIdentityKey(fallbackIdentityKey());
     } catch {
       setMe(null);
       setMeError(PROFILE_LOAD_ERROR);

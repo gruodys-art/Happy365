@@ -33,7 +33,7 @@ export default function TodayScreen() {
     onSkipCheckIn,
   } = useToday();
 
-  if (loading) {
+  if (loading && !data) {
     return (
       <ScreenShell>
         <View style={styles.centered}>

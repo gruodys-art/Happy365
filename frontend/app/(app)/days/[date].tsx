@@ -19,7 +19,7 @@ export default function DayDetailScreen() {
   const date = Array.isArray(params.date) ? params.date[0] : params.date;
   const { data, error, loading, load } = useDayDetail(date);
 
-  if (loading) {
+  if (loading && !data) {
     return (
       <SafeAreaView style={styles.safe} edges={["bottom"]}>
         <View style={styles.centered}>
